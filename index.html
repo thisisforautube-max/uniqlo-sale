@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>유니클로 가격인하</title>
-<meta name="description" content="한국 유니클로 공홈 가격인하 상품(남성·공용, L/32·FREE 재고)을 매일 09시·18시에 자동 갱신해 보여주는 앱">
+<meta name="description" content="한국 유니클로 공홈 가격인하 상품(남성·공용, L/32·FREE 재고 + 여성 전체)을 매일 09시·18시에 자동 갱신해 보여주는 앱">
 <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -197,6 +197,13 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
 .orig{font-size:11.5px;color:var(--quiet);text-decoration:line-through}
 .off{font-size:11.5px;font-weight:800;color:var(--accent)}
 .save{font-size:11px;color:var(--quiet)}
+.sizes{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:5px}
+.sizes-label{font-size:10.5px;font-weight:700;color:var(--quiet);margin-right:1px}
+.size-chip{
+  font-size:11px;font-weight:600;color:var(--chip-text);background:var(--chip);
+  border-radius:5px;padding:2px 6px;line-height:1.35;word-break:break-word;
+}
+.size-none{color:var(--quiet)}
 
 /* 4910 green link (품번 아래 작은 링크) */
 .c4910-wrap{padding:0 9px 9px 0}
@@ -218,6 +225,9 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
 .card-compact .pname{font-size:12.5px}
 .card-compact .sale{font-size:14.5px}
 .card-compact .thumb-ph{font-size:20px}
+.card-compact .sizes{margin-top:4px;gap:3px}
+.card-compact .size-chip{font-size:10px;padding:1px 5px}
+.card-compact .sizes-label{font-size:10px}
 .card-compact .c4910-wrap{padding:0 7px 7px 0}
 .card-compact a.c4910{margin-left:71px}
 .change{
@@ -298,8 +308,8 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
   <div id="status" class="status"><span class="big">👕</span>불러오는 중…</div>
   <div id="content"></div>
   <p class="footer">
-    한국 유니클로 공홈 가격인하 · 남성·공용 · 상의 L / 하의 82(32)·M·L / 잡화 재고 있음 기준 · 크로켓 제외<br>
-    가격·재고는 수집 시점 기준이며 실제와 다를 수 있습니다 · 데이터 출처 uniqlo.com<br>
+    한국 유니클로 공홈 가격인하 · 남성·공용 · 상의 L / 하의 82(32)·M·L / 잡화 재고 있음 기준 · 여성 전체 사이즈 · 크로켓 제외<br>
+    카드의 사이즈는 현재 구매 가능한 사이즈만 표시 · 가격·재고는 수집 시점 기준이며 실제와 다를 수 있습니다 · 데이터 출처 uniqlo.com<br>
     매일 09:00 · 18:00 자동 갱신
   </p>
 </main>
@@ -313,7 +323,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
   var SORT_KEY = 'uniqlo_sort';
   var SORT_ORDER = ['disc', 'low', 'high'];
   var SORT_LABEL = { disc: '할인율 높은순 ↕', low: '가격 낮은순 ↕', high: '가격 높은순 ↕' };
-  var BUCKET_ORDER = ['아우터', '니트', '셔츠·티', '이너웨어', '하의', '잡화'];
+  var BUCKET_ORDER = ['아우터', '니트', '셔츠·티', '이너웨어', '하의', '원피스', '잡화'];
 
   function loadSort() {
     try {
@@ -431,7 +441,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
   function populateFilters() {
     var d = state.data;
     var all = d.products || [];
-    var gCount = { MEN: 0, UNISEX: 0 };
+    var gCount = { MEN: 0, UNISEX: 0, WOMEN: 0 };
     var cCount = {};
     all.forEach(function (p) {
       if (gCount[p.gender] != null) gCount[p.gender]++;
@@ -445,6 +455,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     el.gender.add(new Option('전체 (' + all.length + ')', ''));
     if (gCount.MEN) el.gender.add(new Option('남성 (' + gCount.MEN + ')', 'MEN'));
     if (gCount.UNISEX) el.gender.add(new Option('공용 (' + gCount.UNISEX + ')', 'UNISEX'));
+    if (gCount.WOMEN) el.gender.add(new Option('여성 (' + gCount.WOMEN + ')', 'WOMEN'));
     el.gender.value = state.gender;
     el.gender.disabled = false;
 
@@ -513,9 +524,21 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
       (o.market ? ' <small>' + esc(o.market) + '</small>' : '') + '</a></div>';
   }
 
+  function genderLabel(g) {
+    return g === 'MEN' ? '남성' : (g === 'UNISEX' ? '공용' : (g === 'WOMEN' ? '여성' : g));
+  }
+
+  function sizesHTML(p) {
+    var list = (p.sizes && p.sizes.length) ? p.sizes : (p.size ? [p.size] : []);
+    var chips = list.length
+      ? list.map(function (s) { return '<span class="size-chip">' + esc(s) + '</span>'; }).join('')
+      : '<span class="size-chip size-none">사이즈 정보 없음</span>';
+    return '<div class="sizes"><span class="sizes-label">사이즈</span>' + chips + '</div>';
+  }
+
   function cardHTML(p, special) {
     var compact = !!special;
-    var meta = [p.gender === 'MEN' ? '남성' : (p.gender === 'UNISEX' ? '공용' : p.gender), bucketOf(p)].filter(Boolean).join(' · ');
+    var meta = [genderLabel(p.gender), bucketOf(p)].filter(Boolean).join(' · ');
     var priceRow = '<div class="price-row"><span class="sale">' + fmtWon(p.price) + '원</span>';
     if (p.old && p.old > p.price) {
       priceRow += '<s class="orig">' + fmtWon(p.old) + '원</s>' +
@@ -546,6 +569,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
           '<div class="code-line">품번 <b>' + esc(p.code) + '</b></div>' +
           priceRow +
           change +
+          sizesHTML(p) +
         '</div>' +
       '</a>' +
       c4910HTML(p) +

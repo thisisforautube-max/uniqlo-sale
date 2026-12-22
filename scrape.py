@@ -3,11 +3,14 @@
 
 수집 범위
 ---------
-- 한국 유니클로 공홈 세일(가격인하·기간한정) 상품 중 **남성·공용**(GU 제외)
-- 사이즈 **상의 L / 하의 82(32)·S·M·L 표기 하의는 M·L / 잡화 아무 사이즈** 실재고 보유 품번만
+- 한국 유니클로 공홈 세일(가격인하·기간한정) 상품 중 **남성·공용·여성**(GU 제외)
+- 남성·공용: 사이즈 **상의 L / 하의 82(32)·S·M·L 표기 하의는 M·L / 잡화 아무 사이즈** 실재고 보유 품번만
+- 여성(WOMEN): 사이즈 무관, 재고 있는 사이즈가 1개 이상인 모든 품번
+- 각 품번이 구매 가능한 전체 사이즈 목록(재고 있는 사이즈 이름, 중복 제거, 사이즈 순)을 `sizes`에 저장
 - 크로켓·재고 수량 표기는 넣지 않음
 - 상품 링크는 실제 재고 있는 컬러·사이즈 코드와 가격그룹을 붙인 주소:
   https://www.uniqlo.com/kr/ko/products/E{품번}-000/{가격그룹}?colorDisplayCode={컬러}&sizeDisplayCode={사이즈}
+  (남성·공용은 L/32·M·L/FREE 우선, 여성은 대표 컬러의 재고 있는 대표 사이즈 우선)
 - 4910(브랜드 2421)에서 같은 품번이 공홈 인하가보다 더 싼 경우만(17% 쿠폰가 기준) 작은 초록 링크용 o4910 표시
 - 전일 최종 스냅샷(prev_day_snapshot.json) 대비 신규 가격인하 / 추가 인하 / 품절(내려감) 계산
 
@@ -98,7 +101,15 @@ THUMB_QUALITY = 74
 PRICE_GROUPS = ["00", "01", "02", "03"]
 
 KIND_ORDER = ["상의", "하의", "잡화"]
-BUCKET_ORDER = ["아우터", "니트", "셔츠·티", "이너웨어", "하의", "잡화"]
+BUCKET_ORDER = ["아우터", "니트", "셔츠·티", "이너웨어", "하의", "원피스", "잡화"]
+
+# 사이즈 정렬 순서(표시용) — 문자 사이즈 → 숫자 사이즈 → FREE/ONE SIZE → 기타
+LETTER_SIZE_ORDER = [
+    "3XS", "XXS", "XS", "S", "M", "L", "XL", "XXL", "2XL", "3XL", "4XL", "5XL",
+]
+FREE_SIZE_WORDS = ("FREE", "ONESIZE", "NOSIZE")
+# 여성 상품 링크에 우선 사용할 대표 사이즈(재고 있는 것 중)
+WOMEN_SIZE_PREF = ["M", "L", "S", "XL", "FREE", "ONESIZE"]
 
 # 잡화 판별 키워드 (분류명·상품명 공통)
 ACC_WORDS = (
@@ -247,13 +258,13 @@ def parse_cut_date(flags: List[str]) -> Optional[str]:
 
 
 def group_sale_candidates(items: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
-    """세일 피드 행 → 상품(productId)별 후보. 남성·공용, GU 제외."""
+    """세일 피드 행 → 상품(productId)별 후보. 남성·공용·여성, GU 제외."""
     out: Dict[str, Dict[str, Any]] = {}
     for it in items:
         pid = it.get("productId") or ""
         name = it.get("name") or ""
         gender = it.get("genderName") or ""
-        if gender not in ("MEN", "UNISEX"):
+        if gender not in ("MEN", "UNISEX", "WOMEN"):
             continue
         if name.startswith("GU"):
             continue
@@ -303,6 +314,8 @@ def classify(bc: Dict[str, Any], name: str) -> Tuple[str, str, str]:
 
     if kind == "잡화":
         bucket = "잡화"
+    elif "원피스" in " ".join([cat, sub, name]):
+        bucket = "원피스"
     elif kind == "하의":
         bucket = "하의"
     elif "아우터" in cls or "아우터" in cat or "재킷" in cls or "코트" in cat:
@@ -328,6 +341,28 @@ def classify(bc: Dict[str, Any], name: str) -> Tuple[str, str, str]:
 
 def norm_size_name(s: str) -> str:
     return re.sub(r"\s+", "", str(s or "")).upper()
+
+
+def size_sort_key(name: str) -> Tuple[int, float, str]:
+    """문자 사이즈(3XS→5XL) → 숫자 사이즈(26cm·64·82·100…) → FREE/ONE SIZE → 기타."""
+    raw = str(name or "").strip()
+    n = norm_size_name(raw)
+    if n in LETTER_SIZE_ORDER:
+        return (0, float(LETTER_SIZE_ORDER.index(n)), "")
+    if n in FREE_SIZE_WORDS:
+        return (0, float(len(LETTER_SIZE_ORDER)), "")
+    m = re.match(r"^(\d+(?:\.\d+)?)\s*(CM|MM|IN|INCH|인치)?$", raw, re.I)
+    if m:
+        return (1, float(m.group(1)), (m.group(2) or "").upper())
+    return (2, 0.0, n)
+
+
+def women_size_rank(name: str) -> Tuple[int, Tuple[int, float, str]]:
+    """여성 상품 링크용 대표 사이즈 순위(작을수록 우선)."""
+    n = norm_size_name(name)
+    if n in WOMEN_SIZE_PREF:
+        return (WOMEN_SIZE_PREF.index(n), size_sort_key(name))
+    return (len(WOMEN_SIZE_PREF), size_sort_key(name))
 
 
 def size_priority(kind: str, size_names: List[str]) -> Optional[List[str]]:
@@ -419,7 +454,9 @@ def process_product(cand: Dict[str, Any], limiter: RateLimiter, price_ref: Dict[
     colors = {str(c.get("displayCode")): (c.get("name") or "") for c in (detail0.get("colors") or [])}
     bc = detail0.get("breadcrumbs") or {}
     kind, bucket, cat_label = classify(bc, cand["name"])
-    targets = size_priority(kind, list(sizes.values()))
+    is_women = cand["gender"] == "WOMEN"
+    # 여성은 사이즈 무관(재고만 있으면 포함). 남성·공용은 기존 사이즈 필터 유지
+    targets = None if is_women else size_priority(kind, list(sizes.values()))
 
     # 2) 세일 피드에 표시된 가격그룹의 l2(재고) 수집
     l2_groups: Dict[str, List[Dict[str, Any]]] = {}
@@ -428,16 +465,23 @@ def process_product(cand: Dict[str, Any], limiter: RateLimiter, price_ref: Dict[
         if rows:
             l2_groups[pg] = rows
 
+    def is_buyable(r: Dict[str, Any]) -> bool:
+        if (r.get("qty") or 0) <= 0:
+            return False
+        if r.get("status") in ("STOCK_OUT",) or r.get("sales") is False:
+            return False
+        return True
+
     def collect_offers() -> List[Dict[str, Any]]:
         offers = []
         for pg, rows in l2_groups.items():
             for r in rows:
-                sname = sizes.get(r["size"], r["size"])
+                sname = sizes.get(r["size"], "")
+                if not sname:
+                    continue
                 if targets is not None and not size_match(sname, targets):
                     continue
-                if (r.get("qty") or 0) <= 0:
-                    continue
-                if r.get("status") in ("STOCK_OUT",) or r.get("sales") is False:
+                if not is_buyable(r):
                     continue
                 price = r.get("promo") or r.get("base")
                 if not price:
@@ -449,29 +493,50 @@ def process_product(cand: Dict[str, Any], limiter: RateLimiter, price_ref: Dict[
                 })
         return offers
 
+    # 구매 가능한 전체 사이즈(모든 가격그룹·컬러에서 재고 있는 사이즈, 중복 제거, 사이즈 순)
+    def collect_sizes() -> List[str]:
+        seen: Dict[str, str] = {}
+        for pg, rows in l2_groups.items():
+            for r in rows:
+                if not is_buyable(r):
+                    continue
+                sname = sizes.get(r["size"], "")
+                if not sname:
+                    continue
+                key = norm_size_name(sname)
+                if key and key not in seen:
+                    seen[key] = str(sname).strip()
+        return sorted(seen.values(), key=size_sort_key)
+
     offers = collect_offers()
 
     if not offers:
         return None
 
-    # 3) 사이즈 우선순위(상의 L / 하의 L→M 또는 32·82 / 잡화 아무거나) + 대표 컬러 우선
-    def offer_rank(o: Dict[str, Any]) -> Tuple[int, int, int, int]:
+    # 3) 링크용 대표 사이즈 선택
+    #    남성·공용: 사이즈 우선순위(상의 L / 하의 L→M 또는 32·82 / 잡화 아무거나) + 대표 컬러 우선
+    #    여성: 대표 컬러 + 재고 있는 대표 사이즈(M·L·S·XL 우선) + 가격그룹 우선
+    def offer_rank(o: Dict[str, Any]) -> Tuple[Any, ...]:
+        rep_hit = 0 if (cand.get("rep") and o["color"] == cand["rep"]) else 1
+        if is_women:
+            return (rep_hit, o["price"], women_size_rank(o["size_name"]), -o["qty"], o["color"])
         if targets is None:
             pri = 0
         else:
             pri = next((i for i, t in enumerate(targets) if size_match(o["size_name"], [t])), 99)
-        rep_hit = 0 if (cand.get("rep") and o["color"] == cand["rep"]) else 1
         # 가장 싼 가격그룹 우선(같은 사이즈가 여러 가격그룹에 있을 때)
         return (pri, rep_hit, o["price"], -o["qty"])
 
     offers.sort(key=offer_rank)
     best = offers[0]
+    size_list = collect_sizes()
 
     # 같은 사이즈의 재고 보유 컬러가 여럿이면 대표 컬러 우선(위 rank에서 처리), 링크용 색·사이즈 코드
     pg = best["pg"]
     price = int(best["price"])
+    # pid(E{품번}-000/-001)를 그대로 써서 같은 6자리 품번의 -001 변형 상품도 올바른 페이지로 연결
     url = (
-        f"{UQ_PRODUCT_PAGE}/E{code}-000/{pg}"
+        f"{UQ_PRODUCT_PAGE}/{cand['pid']}/{pg}"
         f"?colorDisplayCode={best['color']}&sizeDisplayCode={best['size_code']}"
     )
 
@@ -508,6 +573,7 @@ def process_product(cand: Dict[str, Any], limiter: RateLimiter, price_ref: Dict[
         "bucket": bucket,
         "category": cat_label,
         "size": best["size_name"],
+        "sizes": size_list,
         "old": old,
         "price": price,
         "discount": discount,
@@ -761,7 +827,8 @@ def make_snapshot(products: List[Dict[str, Any]], now: datetime, final: bool = F
             p["code"]: {
                 "code": p["code"], "name": p["name"], "price": p["price"], "old": p["old"],
                 "discount": p["discount"], "gender": p["gender"], "kind": p["kind"],
-                "bucket": p["bucket"], "thumb": p["thumb"], "img": p["img"], "url": p["url"],
+                "bucket": p["bucket"], "sizes": p.get("sizes") or [],
+                "thumb": p["thumb"], "img": p["img"], "url": p["url"],
             }
             for p in products
         },
@@ -772,6 +839,7 @@ def slim_special(p: Dict[str, Any], extra: Optional[Dict[str, Any]] = None) -> D
     out = {
         "code": p["code"], "name": p["name"], "gender": p["gender"], "kind": p["kind"],
         "bucket": p["bucket"], "price": p["price"], "old": p.get("old"), "discount": p.get("discount"),
+        "sizes": p.get("sizes") or [],
         "thumb": p.get("thumb"), "img": p.get("img"), "url": p.get("url"),
         "o4910": p.get("o4910"),
     }
@@ -819,7 +887,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     rows = fetch_sale_rows(limiter)
     log(f"   세일 행 {len(rows)}개")
     cands = group_sale_candidates(rows)
-    log(f"   남성·공용 후보 품번 {len(cands)}개")
+    n_wcand = sum(1 for c in cands.values() if c["gender"] == "WOMEN")
+    log(f"   남성·공용·여성 후보 품번 {len(cands)}개 (여성 {n_wcand}개)")
     if not cands:
         log("세일 후보가 없어 종료합니다.", file=sys.stderr)
         return 1
@@ -917,6 +986,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "total": len(clean_products),
         "men": sum(1 for p in clean_products if p["gender"] == "MEN"),
         "unisex": sum(1 for p in clean_products if p["gender"] == "UNISEX"),
+        "women": sum(1 for p in clean_products if p["gender"] == "WOMEN"),
         "with4910": sum(1 for p in clean_products if p.get("o4910")),
         "discount_known": sum(1 for p in clean_products if p.get("discount") is not None),
     }
@@ -946,7 +1016,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     keep = [p["code"] for p in clean_products] + [g["code"] for g in sp_gone]
     prune_thumbs(keep)
 
-    log(f"[uniqlo-pwa] done — {len(clean_products)}개 (남성 {counts['men']} · 공용 {counts['unisex']} · 4910 더쌈 {counts['with4910']})")
+    log(f"[uniqlo-pwa] done — {len(clean_products)}개 (남성 {counts['men']} · 공용 {counts['unisex']} · 여성 {counts['women']} · 4910 더쌈 {counts['with4910']})")
     return 0
 
 
