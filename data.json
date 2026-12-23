@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-23 02:08 KST",
- "generated_at_iso": "2026-12-23T02:08:10+09:00",
+ "generated_at": "2026-12-23 09:34 KST",
+ "generated_at_iso": "2026-12-23T09:34:00+09:00",
  "prev_label": "12/23 02:06 최종",
- "count": 265,
+ "count": 263,
  "counts": {
-  "total": 265,
-  "men": 65,
+  "total": 263,
+  "men": 64,
   "unisex": 76,
-  "women": 124,
-  "with4910": 77,
-  "discount_known": 111
+  "women": 123,
+  "with4910": 76,
+  "discount_known": 110
  },
  "products": [
   {
@@ -1016,13 +1016,7 @@
     "2026/12/18부터 2026/12/31까지 기간한정가격"
    ],
    "cut_date": "2026-12-18",
-   "o4910": {
-    "price": 24570,
-    "raw": 29600,
-    "url": "https://www.4910.kr/goods/52750751",
-    "market": "LUXURYJP",
-    "lead": 4
-   }
+   "o4910": null
   },
   {
    "code": "453754",
@@ -1274,37 +1268,6 @@
     "2026/12/22부터 가격인하"
    ],
    "cut_date": "2026-12-22",
-   "o4910": null
-  },
-  {
-   "code": "482868",
-   "pid": "E482868-000",
-   "name": "배기진",
-   "gender": "MEN",
-   "kind": "하의",
-   "bucket": "하의",
-   "category": "진(청바지)",
-   "size": "32",
-   "sizes": [
-    "29",
-    "32",
-    "34",
-    "35",
-    "38",
-    "40",
-    "42"
-   ],
-   "old": 39900,
-   "price": 29900,
-   "discount": 25.1,
-   "saving": 10000,
-   "url": "https://www.uniqlo.com/kr/ko/products/E482868-000/00?colorDisplayCode=08&sizeDisplayCode=032",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/482868/item/krgoods_08_482868_3x4.jpg",
-   "thumb": "thumbs/482868.jpg",
-   "flags": [
-    "2026/12/15부터 가격인하"
-   ],
-   "cut_date": "2026-12-15",
    "o4910": null
   },
   {
@@ -2103,8 +2066,8 @@
    "price": 59900,
    "discount": 25.0,
    "saving": 20000,
-   "url": "https://www.uniqlo.com/kr/ko/products/E487689-000/00?colorDisplayCode=39&sizeDisplayCode=005",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487689/item/krgoods_39_487689_3x4.jpg",
+   "url": "https://www.uniqlo.com/kr/ko/products/E487689-000/00?colorDisplayCode=33&sizeDisplayCode=005",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487689/item/krgoods_33_487689_3x4.jpg",
    "thumb": "thumbs/487689.jpg",
    "flags": [
     "2026/12/15부터 가격인하"
@@ -5553,8 +5516,8 @@
    "price": 19900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E489763-000/00?colorDisplayCode=69&sizeDisplayCode=003",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/489763/item/krgoods_69_489763_3x4.jpg",
+   "url": "https://www.uniqlo.com/kr/ko/products/E489763-000/00?colorDisplayCode=03&sizeDisplayCode=003",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/489763/item/krgoods_03_489763_3x4.jpg",
    "thumb": "thumbs/489763.jpg",
    "flags": [
     "2026/12/15부터 가격인하"
@@ -5932,7 +5895,6 @@
     "S",
     "M",
     "L",
-    "XL",
     "XXL",
     "3XL"
    ],
@@ -6176,7 +6138,6 @@
     "XS",
     "S",
     "M",
-    "L",
     "XXL",
     "3XL"
    ],
@@ -6261,7 +6222,6 @@
    "category": "셔츠 & 블라우스",
    "size": "M",
    "sizes": [
-    "XS",
     "S",
     "M",
     "3XL"
@@ -7416,8 +7376,8 @@
    "price": 49900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E488562-000/00?colorDisplayCode=09&sizeDisplayCode=004",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488562/item/krgoods_09_488562_3x4.jpg",
+   "url": "https://www.uniqlo.com/kr/ko/products/E488562-000/00?colorDisplayCode=19&sizeDisplayCode=004",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488562/item/krgoods_19_488562_3x4.jpg",
    "thumb": "thumbs/488562.jpg",
    "flags": [
     "2026/12/15부터 가격인하"
@@ -7482,11 +7442,11 @@
    ],
    "cut_date": "2026-12-22",
    "o4910": {
-    "price": 34700,
-    "raw": 41800,
-    "url": "https://www.4910.kr/goods/76756472",
-    "market": "일본쵸루상",
-    "lead": 1
+    "price": 34620,
+    "raw": 41700,
+    "url": "https://www.4910.kr/goods/76923156",
+    "market": "LUXURYJP",
+    "lead": 4
    }
   },
   {
@@ -8095,31 +8055,6 @@
    }
   },
   {
-   "code": "487855",
-   "pid": "E487855-000",
-   "name": "플러피캐시미어릴랙스가디건",
-   "gender": "WOMEN",
-   "kind": "상의",
-   "bucket": "니트",
-   "category": "니트",
-   "size": "S",
-   "sizes": [
-    "S"
-   ],
-   "old": null,
-   "price": 129000,
-   "discount": null,
-   "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E487855-000/00?colorDisplayCode=09&sizeDisplayCode=003",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487855/item/krgoods_09_487855_3x4.jpg",
-   "thumb": "thumbs/487855.jpg",
-   "flags": [
-    "2026/12/22부터 가격인하"
-   ],
-   "cut_date": "2026-12-22",
-   "o4910": null
-  },
-  {
    "code": "487425",
    "pid": "E487425-000",
    "name": "논퀼팅다운쇼트코트",
@@ -8154,6 +8089,33 @@
  "specials": {
   "new": [],
   "drops": [],
-  "gone": []
+  "gone": [
+   {
+    "code": "482868",
+    "name": "배기진",
+    "gender": "MEN",
+    "kind": "하의",
+    "bucket": "하의",
+    "price": 29900,
+    "old": 39900,
+    "discount": 25.1,
+    "thumb": "thumbs/482868.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/482868/item/krgoods_08_482868_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E482868-000/00?colorDisplayCode=08&sizeDisplayCode=032"
+   },
+   {
+    "code": "487855",
+    "name": "플러피캐시미어릴랙스가디건",
+    "gender": "WOMEN",
+    "kind": "상의",
+    "bucket": "니트",
+    "price": 129000,
+    "old": null,
+    "discount": null,
+    "thumb": "thumbs/487855.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487855/item/krgoods_09_487855_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E487855-000/00?colorDisplayCode=09&sizeDisplayCode=003"
+   }
+  ]
  }
 }
