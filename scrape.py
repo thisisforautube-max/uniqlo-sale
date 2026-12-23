@@ -13,6 +13,10 @@
   (남성·공용은 L/32·M·L/FREE 우선, 여성은 대표 컬러의 재고 있는 대표 사이즈 우선)
 - 4910(브랜드 2421)에서 같은 품번이 공홈 인하가보다 더 싼 경우만(17% 쿠폰가 기준) 작은 초록 링크용 o4910 표시
 - 전일 최종 스냅샷(prev_day_snapshot.json) 대비 신규 가격인하 / 추가 인하 / 품절(내려감) 계산
+- 품절(내려감) 항목은 현재 판매가·재고를 유니클로 API로 가볍게 확인(상세 1 + l2s 1회):
+  할인이 끝나 가격이 오른 경우 reason=sale_ended + prev_price/current_price,
+  재고는 있지만 가격 그대로(기준 사이즈 빠짐)는 reason=size_out,
+  재고·판매 없음은 reason=sold_out, 확인 실패는 reason=unknown
 
 실행
 ----
@@ -429,6 +433,83 @@ def fetch_group_l2s(pid: str, pg: str, limiter: RateLimiter) -> Optional[List[Di
             "sales": l2.get("sales", True),
         })
     return rows
+
+
+def parse_pid_pg(g: Dict[str, Any]) -> Tuple[str, str]:
+    """품절 항목의 url에서 상품ID(E123456-000)와 가격그룹을 꺼낸다."""
+    url = g.get("url") or ""
+    m = re.search(r"/products/(E\d+-\d+)/(\d+)", url)
+    if m:
+        return m.group(1), m.group(2)
+    code = str(g.get("code") or "")
+    return (f"E{code}-000" if code else ""), "00"
+
+
+def check_gone_status(g: Dict[str, Any], limiter: RateLimiter) -> Dict[str, Any]:
+    """목록에서 내려간(gone) 항목의 현재 판매가·재고 확인 (상품 상세 1회 + l2s 1회).
+
+    reason
+      - sale_ended : 재고 있음 + 현재가 > 이전가 (할인 종료·가격 상승)
+      - size_out   : 재고 있지만 다른 사이즈만 남음(현재가가 이전가와 같거나 낮음)
+      - sold_out   : 재고 없음/판매 종료
+      - unknown    : 확인 실패 (지어내지 않음)
+    """
+    prev_price = g.get("price")
+    prev_price = int(prev_price) if prev_price is not None else None
+    pid, pg = parse_pid_pg(g)
+    out: Dict[str, Any] = {
+        "reason": "unknown", "prev_price": prev_price, "current_price": None,
+        "in_stock": None, "current_sizes": [],
+    }
+    if not pid:
+        return out
+
+    detail = fetch_group_detail(pid, pg, limiter)
+    rows = fetch_group_l2s(pid, pg, limiter)
+    if detail is None and rows is None:
+        return out
+
+    # 현재 판매가: 상품 상세 prices.promo → base
+    cur: Optional[int] = None
+    prices = (detail or {}).get("prices") or {}
+    for key in ("promo", "base"):
+        v = (prices.get(key) or {}).get("value")
+        if v:
+            cur = int(v)
+            break
+    if cur is None:
+        for r in (rows or []):
+            rp = r.get("promo") or r.get("base")
+            if rp:
+                cur = int(rp)
+                break
+
+    sizes = {str(s.get("displayCode")): (s.get("name") or "")
+             for s in ((detail or {}).get("sizes") or [])}
+    buyable_sizes: Dict[str, str] = {}
+    for r in (rows or []):
+        ok = ((r.get("qty") or 0) > 0 and r.get("status") != "STOCK_OUT"
+              and r.get("sales") is not False)
+        if not ok:
+            continue
+        sname = sizes.get(r.get("size"), "")
+        key = norm_size_name(sname)
+        if key and key not in buyable_sizes:
+            buyable_sizes[key] = str(sname).strip()
+
+    out["current_price"] = cur
+    if cur is None:
+        return out
+    out["in_stock"] = bool(buyable_sizes)
+    out["current_sizes"] = sorted(buyable_sizes.values(), key=size_sort_key)
+    if buyable_sizes:
+        if prev_price is not None and cur > prev_price:
+            out["reason"] = "sale_ended"
+        else:
+            out["reason"] = "size_out"
+    else:
+        out["reason"] = "sold_out"
+    return out
 
 
 def process_product(cand: Dict[str, Any], limiter: RateLimiter, price_ref: Dict[str, int],
@@ -959,9 +1040,25 @@ def main(argv: Optional[List[str]] = None) -> int:
                 "code": code, "name": g.get("name") or "", "gender": g.get("gender") or "",
                 "kind": g.get("kind") or "", "bucket": g.get("bucket") or "",
                 "price": g.get("price"), "old": g.get("old"), "discount": g.get("discount"),
+                "sizes": g.get("sizes") or [],
                 "thumb": g.get("thumb") or f"thumbs/{code}.jpg", "img": g.get("img") or "",
                 "url": g.get("url") or "",
             })
+        # 내려간 이유: 현재 판매가·재고를 유니클로 API로 확인 (실패하면 unknown)
+        log(f"   품절(내려감) {len(sp_gone)}개 현재 가격·재고 확인")
+        for i, g in enumerate(sp_gone, 1):
+            try:
+                g.update(check_gone_status(g, limiter))
+            except Exception as e:  # noqa: BLE001
+                log(f"  [gone err] {g.get('code')} {e}", file=sys.stderr)
+                g.update({"reason": "unknown", "prev_price": g.get("price"),
+                          "current_price": None, "in_stock": None, "current_sizes": []})
+            if i % 10 == 0:
+                log(f"   gone checked {i}/{len(sp_gone)}")
+        rc: Dict[str, int] = {}
+        for g in sp_gone:
+            rc[g.get("reason") or "unknown"] = rc.get(g.get("reason") or "unknown", 0) + 1
+        log(f"   품절 사유: {rc}")
         sp_new.sort(key=lambda x: (-(x.get("discount") or 0), x.get("price") or 0))
         sp_drops.sort(key=lambda x: (-(x.get("discount") or 0), x.get("price") or 0))
         sp_gone.sort(key=lambda x: (x.get("name") or ""))

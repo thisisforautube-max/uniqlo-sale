@@ -248,6 +248,21 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
 .change-new{background:var(--accent-bg);color:var(--accent-text)}
 .change-drop{background:var(--blue-bg);color:var(--blue)}
 
+/* gone collapsible */
+.gone-head{margin:15px 2px 0;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.gone-toggle{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;
+  background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.gone-toggle:active{background:var(--chip)}
+.gone-toggle-left{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.gone-toggle .sub-cnt{background:var(--chip);border-color:transparent}
+.gone-toggle-right{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap;flex:0 0 auto}
+.gone-panel{margin-top:7px}
+.gone-panel .sub-desc{margin:0 2px 7px}
+
 /* gone list */
 .gone-list{display:flex;flex-direction:column;gap:6px}
 .gone-row{
@@ -269,6 +284,15 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;
 }
 .gone-meta{font-size:11px;color:var(--quiet);margin-top:2px}
+.gone-price{
+  display:inline-block;margin-top:4px;padding:3px 7px;border-radius:6px;
+  font-size:11.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em;
+}
+.gone-price.sale-ended{background:var(--accent-bg);color:var(--accent-text)}
+.gone-price.size-out{background:var(--blue-bg);color:var(--blue)}
+.gone-sizes{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin-top:4px}
+.gone-sizes .size-chip{font-size:10px;min-width:20px;height:20px;padding:0 6px}
+.gone-sizes-label{font-size:10px;font-weight:700;color:var(--quiet);margin-right:1px}
 
 .empty{
   background:var(--card);border:1px dashed var(--line-strong);border-radius:13px;
@@ -356,7 +380,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     try { sessionStorage.setItem(SORT_KEY, state.sort); } catch (e) {}
   }
 
-  var state = { data: null, gender: '', cat: '', only4910: false, sort: loadSort(), loading: false, lastLoad: 0 };
+  var state = { data: null, gender: '', cat: '', only4910: false, sort: loadSort(), goneOpen: false, loading: false, lastLoad: 0 };
 
   var el = {
     home: document.getElementById('homeBtn'),
@@ -421,6 +445,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
       .then(function (data) {
         if (!data || !Array.isArray(data.products)) throw new Error('데이터 형식 오류');
         state.data = data;
+        state.goneOpen = false; // 페이지 로드·갱신 때마다 품절(내려감) 섹션은 기본 접힘 (localStorage 저장 안 함)
         state.lastLoad = Date.now();
         state.loading = false;
         el.refresh.classList.remove('spin');
@@ -628,13 +653,39 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     var imgHTML = src
       ? '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async">'
       : '<span aria-hidden="true">👕</span>';
+    var prevLabel = esc(state.data.prev_label || '전일');
     var priceTxt = (g.price != null) ? fmtWon(g.price) + '원' : '';
     var discTxt = (g.discount != null) ? ' · ' + fmtDisc(g.discount) + '%' : '';
+    var curTxt = (g.current_price != null) ? fmtWon(g.current_price) + '원' : '';
+    var reason = g.reason || 'unknown';
+    var oldTxt = (g.old != null && g.price != null && g.old > g.price)
+      ? ' <s style="color:var(--quiet);font-weight:500">' + fmtWon(g.old) + '원</s>' : '';
+    var priceBlock = '';
+    var metaTxt = '';
+    if (reason === 'sale_ended' && g.current_price != null) {
+      priceBlock = '<div class="gone-price sale-ended">이전가격 ' + priceTxt + ' → 현재가격 ' + curTxt + ' · 할인 종료</div>';
+      metaTxt = prevLabel + ' ' + priceTxt + oldTxt + discTxt;
+    } else if (reason === 'size_out') {
+      priceBlock = '<div class="gone-price size-out">재고 있음(다른 사이즈)' + (curTxt ? ' · 현재가격 ' + curTxt : '') + '</div>';
+      metaTxt = prevLabel + ' ' + priceTxt + oldTxt + discTxt;
+    } else if (reason === 'sold_out') {
+      metaTxt = prevLabel + ' ' + priceTxt + oldTxt + discTxt + ' · 품절';
+    } else {
+      metaTxt = prevLabel + ' ' + priceTxt + oldTxt + discTxt + ' · 현재가 확인 불가';
+    }
+    var sizes = (g.current_sizes && g.current_sizes.length) ? g.current_sizes : (g.sizes || []);
+    var sizesLabel = (g.current_sizes && g.current_sizes.length) ? '현재 재고' : '전일 사이즈';
+    var sizesBlock = sizes.length
+      ? '<div class="gone-sizes"><span class="gone-sizes-label">' + sizesLabel + '</span>' +
+        sizes.map(function (s) { return '<span class="size-chip">' + esc(s) + '</span>'; }).join('') + '</div>'
+      : '';
     return '<a class="gone-row" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
       '<div class="gone-thumb">' + imgHTML + '</div>' +
       '<div class="gone-info">' +
         '<div class="gone-main">' + esc(g.name) + ' <span style="color:var(--quiet);font-weight:500">· 품번 ' + esc(g.code) + '</span></div>' +
-        '<div class="gone-meta">' + esc(state.data.prev_label || '전일') + ' ' + priceTxt + discTxt + ' · 오늘 목록에서 내려감(품절)</div>' +
+        '<div class="gone-meta">' + metaTxt + '</div>' +
+        priceBlock +
+        sizesBlock +
       '</div>' +
     '</a>';
   }
@@ -675,9 +726,15 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
           '<div class="cards">' + spDrops.map(function (p) { return cardHTML(p, 'drop'); }).join('') + '</div>';
       }
       if (spGone.length) {
-        s += '<h3 class="sub-h">📦 품절(내려감) <span class="sub-cnt">' + spGone.length + '개</span></h3>' +
-          '<p class="sub-desc">' + esc(d.prev_label || '전일') + '에는 있었지만 오늘 목록에서 내려간 상품</p>' +
-          '<div class="gone-list">' + spGone.map(goneHTML).join('') + '</div>';
+        var goneOpen = !!state.goneOpen;
+        s += '<h3 class="gone-head"><button class="gone-toggle" id="goneToggle" type="button" aria-expanded="' + (goneOpen ? 'true' : 'false') + '" aria-controls="gonePanel">' +
+            '<span class="gone-toggle-left"><span>📦 품절 (내려감)</span><span class="sub-cnt">' + spGone.length + '건</span></span>' +
+            '<span class="gone-toggle-right"><span class="gone-toggle-text">' + (goneOpen ? '접기 ▴' : '펼치기 ▾') + '</span></span>' +
+          '</button></h3>' +
+          '<div class="gone-panel" id="gonePanel"' + (goneOpen ? '' : ' hidden') + '>' +
+            '<p class="sub-desc">' + esc(d.prev_label || '전일') + '에는 있었지만 오늘 기준 목록에서 빠진 상품</p>' +
+            '<div class="gone-list">' + spGone.map(goneHTML).join('') + '</div>' +
+          '</div>';
       }
       s += '</section>';
       html.push(s);
@@ -707,6 +764,8 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
 
     var erb = document.getElementById('emptyResetBtn');
     if (erb) erb.addEventListener('click', resetAll);
+    var gt = document.getElementById('goneToggle');
+    if (gt) gt.addEventListener('click', function () { setGoneOpen(!state.goneOpen); });
 
     // count pill
     var total = all.length;
@@ -741,7 +800,19 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
   }
 
   // ------------------------------------------------------------- actions
+  function setGoneOpen(open) {
+    state.goneOpen = !!open;
+    var btn = document.getElementById('goneToggle');
+    var panel = document.getElementById('gonePanel');
+    if (!btn || !panel) return;
+    btn.setAttribute('aria-expanded', state.goneOpen ? 'true' : 'false');
+    panel.hidden = !state.goneOpen;
+    var txt = btn.querySelector('.gone-toggle-text');
+    if (txt) txt.textContent = state.goneOpen ? '접기 ▴' : '펼치기 ▾';
+  }
+
   function resetAll() {
+    state.goneOpen = false;
     state.gender = '';
     state.cat = '';
     state.only4910 = false;
@@ -787,6 +858,8 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
   el.only4910.addEventListener('click', toggle4910);
   el.sort.addEventListener('change', onSortChange);
   el.refresh.addEventListener('click', function () { loadData(true); });
+
+  // 품절 토글은 localStorage/sessionStorage에 저장하지 않는다 (기본 접힘)
 
   if ('ResizeObserver' in window) {
     new ResizeObserver(updateHdrVar).observe(el.topbar);
