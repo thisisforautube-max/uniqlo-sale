@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-24 00:01 KST",
- "generated_at_iso": "2026-12-24T00:01:03+09:00",
+ "generated_at": "2026-12-24 01:02 KST",
+ "generated_at_iso": "2026-12-24T01:02:43+09:00",
  "prev_label": "12/23 18:49 최종",
- "count": 265,
+ "count": 262,
  "counts": {
-  "total": 265,
+  "total": 262,
   "men": 66,
   "unisex": 75,
-  "women": 124,
-  "with4910": 77,
+  "women": 121,
+  "with4910": 75,
   "discount_known": 111
  },
  "products": [
@@ -1042,13 +1042,7 @@
     "2026/12/18부터 2026/12/31까지 기간한정가격"
    ],
    "cut_date": "2026-12-18",
-   "o4910": {
-    "price": 24410,
-    "raw": 29400,
-    "url": "https://www.4910.kr/goods/52750751",
-    "market": "LUXURYJP",
-    "lead": 4
-   }
+   "o4910": null
   },
   {
    "code": "453754",
@@ -1868,6 +1862,7 @@
    "category": "니트",
    "size": "L",
    "sizes": [
+    "S",
     "M",
     "L",
     "XL",
@@ -2531,11 +2526,11 @@
    ],
    "cut_date": "2026-12-15",
    "o4910": {
-    "price": 34200,
-    "raw": 41200,
-    "url": "https://www.4910.kr/goods/76441605",
-    "market": "LUXURYJP",
-    "lead": 4
+    "price": 34450,
+    "raw": 41500,
+    "url": "https://www.4910.kr/goods/78491265",
+    "market": "모에모에",
+    "lead": 0
    }
   },
   {
@@ -3559,11 +3554,11 @@
    ],
    "cut_date": "2026-12-15",
    "o4910": {
-    "price": 122000,
+    "price": 121600,
     "raw": 152000,
-    "url": "https://www.4910.kr/goods/76440743",
-    "market": "일본쵸루상",
-    "lead": 1
+    "url": "https://www.4910.kr/goods/76438593",
+    "market": "모에모에",
+    "lead": 2
    }
   },
   {
@@ -4546,16 +4541,15 @@
    "kind": "상의",
    "bucket": "이너웨어",
    "category": "에어리즘",
-   "size": "L",
+   "size": "XS",
    "sizes": [
-    "XS",
-    "L"
+    "XS"
    ],
    "old": null,
    "price": 19900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E464334-000/01?colorDisplayCode=21&sizeDisplayCode=005",
+   "url": "https://www.uniqlo.com/kr/ko/products/E464334-000/01?colorDisplayCode=21&sizeDisplayCode=002",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/464334/item/krgoods_21_464334_3x4.jpg",
    "thumb": "thumbs/464334.jpg",
    "flags": [
@@ -5502,31 +5496,6 @@
    "o4910": null
   },
   {
-   "code": "489763",
-   "pid": "E489763-000",
-   "name": "플란넬이지팬츠(깅엄)",
-   "gender": "WOMEN",
-   "kind": "하의",
-   "bucket": "하의",
-   "category": "팬츠",
-   "size": "S",
-   "sizes": [
-    "S"
-   ],
-   "old": null,
-   "price": 19900,
-   "discount": null,
-   "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E489763-000/00?colorDisplayCode=03&sizeDisplayCode=003",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/489763/item/krgoods_03_489763_3x4.jpg",
-   "thumb": "thumbs/489763.jpg",
-   "flags": [
-    "2026/12/15부터 가격인하"
-   ],
-   "cut_date": "2026-12-15",
-   "o4910": null
-  },
-  {
    "code": "492123",
    "pid": "E492123-000",
    "name": "데님릴렉스셔츠재킷",
@@ -5929,7 +5898,6 @@
    "size": "L",
    "sizes": [
     "S",
-    "M",
     "L",
     "XXL",
     "3XL",
@@ -6215,17 +6183,16 @@
    "kind": "상의",
    "bucket": "니트",
    "category": "니트",
-   "size": "XS",
+   "size": "S",
    "sizes": [
-    "XS",
     "S"
    ],
    "old": null,
    "price": 29900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E488210-000/00?colorDisplayCode=30&sizeDisplayCode=002",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488210/item/krgoods_30_488210_3x4.jpg",
+   "url": "https://www.uniqlo.com/kr/ko/products/E488210-000/00?colorDisplayCode=16&sizeDisplayCode=003",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488210/item/krgoods_16_488210_3x4.jpg",
    "thumb": "thumbs/488210.jpg",
    "flags": [
     "2026/11/24부터 가격인하"
@@ -6361,37 +6328,6 @@
    "o4910": null
   },
   {
-   "code": "491086",
-   "pid": "E491086-000",
-   "name": "메리노블렌드헨리넥스웨터",
-   "gender": "WOMEN",
-   "kind": "상의",
-   "bucket": "니트",
-   "category": "니트",
-   "size": "S",
-   "sizes": [
-    "S"
-   ],
-   "old": null,
-   "price": 29900,
-   "discount": null,
-   "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E491086-000/00?colorDisplayCode=69&sizeDisplayCode=003",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491086/item/krgoods_69_491086_3x4.jpg",
-   "thumb": "thumbs/491086.jpg",
-   "flags": [
-    "2026/11/24부터 가격인하"
-   ],
-   "cut_date": "2026-11-24",
-   "o4910": {
-    "price": 24990,
-    "raw": 30100,
-    "url": "https://www.4910.kr/goods/76308911",
-    "market": "LUXURYJP",
-    "lead": 0
-   }
-  },
-  {
    "code": "491104",
    "pid": "E491104-000",
    "name": "하이라이즈와이드진",
@@ -6450,31 +6386,6 @@
     "2026/12/15부터 가격인하"
    ],
    "cut_date": "2026-12-15",
-   "o4910": null
-  },
-  {
-   "code": "491779",
-   "pid": "E491779-000",
-   "name": "웜보아스웨트팬츠",
-   "gender": "WOMEN",
-   "kind": "하의",
-   "bucket": "하의",
-   "category": "스웨트 팬츠",
-   "size": "S",
-   "sizes": [
-    "S"
-   ],
-   "old": null,
-   "price": 29900,
-   "discount": null,
-   "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E491779-000/00?colorDisplayCode=39&sizeDisplayCode=003",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491779/item/krgoods_39_491779_3x4.jpg",
-   "thumb": "thumbs/491779.jpg",
-   "flags": [
-    "2026/11/24부터 가격인하"
-   ],
-   "cut_date": "2026-11-24",
    "o4910": null
   },
   {
@@ -6774,7 +6685,7 @@
    "kind": "상의",
    "bucket": "니트",
    "category": "니트",
-   "size": "M",
+   "size": "L",
    "sizes": [
     "XS",
     "S",
@@ -6788,7 +6699,7 @@
    "price": 39900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E481731-000/00?colorDisplayCode=09&sizeDisplayCode=004",
+   "url": "https://www.uniqlo.com/kr/ko/products/E481731-000/00?colorDisplayCode=09&sizeDisplayCode=005",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/481731/item/krgoods_09_481731_3x4.jpg",
    "thumb": "thumbs/481731.jpg",
    "flags": [
@@ -7004,11 +6915,11 @@
    ],
    "cut_date": "2026-12-22",
    "o4910": {
-    "price": 32540,
-    "raw": 39200,
-    "url": "https://www.4910.kr/goods/76204159",
-    "market": "모에모에",
-    "lead": 2
+    "price": 32290,
+    "raw": 38900,
+    "url": "https://www.4910.kr/goods/76219267",
+    "market": "LUXURYJP",
+    "lead": 4
    }
   },
   {
@@ -8150,9 +8061,17 @@
     "price": 9900,
     "old": null,
     "discount": null,
+    "sizes": [
+     "FREE"
+    ],
     "thumb": "thumbs/493539.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/493539/item/goods_65_493539_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E493539-000/00?colorDisplayCode=65&sizeDisplayCode=999"
+    "url": "https://www.uniqlo.com/kr/ko/products/E493539-000/00?colorDisplayCode=65&sizeDisplayCode=999",
+    "reason": "sold_out",
+    "prev_price": 9900,
+    "current_price": 9900,
+    "in_stock": false,
+    "current_sizes": []
    },
    {
     "code": "488186",
@@ -8163,9 +8082,17 @@
     "price": 39900,
     "old": null,
     "discount": null,
+    "sizes": [
+     "M"
+    ],
     "thumb": "thumbs/488186.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488186/item/krgoods_09_488186_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E488186-000/00?colorDisplayCode=09&sizeDisplayCode=004"
+    "url": "https://www.uniqlo.com/kr/ko/products/E488186-000/00?colorDisplayCode=09&sizeDisplayCode=004",
+    "reason": "sold_out",
+    "prev_price": 39900,
+    "current_price": 39900,
+    "in_stock": false,
+    "current_sizes": []
    },
    {
     "code": "484245",
@@ -8176,9 +8103,17 @@
     "price": 29900,
     "old": null,
     "discount": null,
+    "sizes": [
+     "L"
+    ],
     "thumb": "thumbs/484245.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/484245/item/krgoods_68_484245_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E484245-000/00?colorDisplayCode=68&sizeDisplayCode=005"
+    "url": "https://www.uniqlo.com/kr/ko/products/E484245-000/00?colorDisplayCode=68&sizeDisplayCode=005",
+    "reason": "sold_out",
+    "prev_price": 29900,
+    "current_price": 29900,
+    "in_stock": false,
+    "current_sizes": []
    },
    {
     "code": "487526",
@@ -8189,9 +8124,17 @@
     "price": 19900,
     "old": null,
     "discount": null,
+    "sizes": [
+     "XXL"
+    ],
     "thumb": "thumbs/487526.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487526/item/krgoods_63_487526_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E487526-000/01?colorDisplayCode=63&sizeDisplayCode=007"
+    "url": "https://www.uniqlo.com/kr/ko/products/E487526-000/01?colorDisplayCode=63&sizeDisplayCode=007",
+    "reason": "sold_out",
+    "prev_price": 19900,
+    "current_price": 19900,
+    "in_stock": false,
+    "current_sizes": []
    },
    {
     "code": "479073",
@@ -8202,9 +8145,17 @@
     "price": 9900,
     "old": null,
     "discount": null,
+    "sizes": [
+     "XS"
+    ],
     "thumb": "thumbs/479073.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/479073/item/krgoods_69_479073_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E479073-000/01?colorDisplayCode=69&sizeDisplayCode=002"
+    "url": "https://www.uniqlo.com/kr/ko/products/E479073-000/01?colorDisplayCode=69&sizeDisplayCode=002",
+    "reason": "sold_out",
+    "prev_price": 9900,
+    "current_price": 9900,
+    "in_stock": false,
+    "current_sizes": []
    },
    {
     "code": "488182",
@@ -8215,9 +8166,38 @@
     "price": 12900,
     "old": null,
     "discount": null,
+    "sizes": [
+     "M"
+    ],
     "thumb": "thumbs/488182.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488182/item/krgoods_01_488182_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E488182-000/00?colorDisplayCode=01&sizeDisplayCode=004"
+    "url": "https://www.uniqlo.com/kr/ko/products/E488182-000/00?colorDisplayCode=01&sizeDisplayCode=004",
+    "reason": "sold_out",
+    "prev_price": 12900,
+    "current_price": 12900,
+    "in_stock": false,
+    "current_sizes": []
+   },
+   {
+    "code": "491086",
+    "name": "메리노블렌드헨리넥스웨터",
+    "gender": "WOMEN",
+    "kind": "상의",
+    "bucket": "니트",
+    "price": 29900,
+    "old": null,
+    "discount": null,
+    "sizes": [
+     "S"
+    ],
+    "thumb": "thumbs/491086.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491086/item/krgoods_69_491086_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E491086-000/00?colorDisplayCode=69&sizeDisplayCode=003",
+    "reason": "sold_out",
+    "prev_price": 29900,
+    "current_price": 29900,
+    "in_stock": false,
+    "current_sizes": []
    },
    {
     "code": "487257",
@@ -8228,9 +8208,29 @@
     "price": 39900,
     "old": 49900,
     "discount": 20.0,
+    "sizes": [
+     "XS",
+     "S",
+     "L",
+     "XL",
+     "XXL",
+     "3XL",
+     "4XL"
+    ],
     "thumb": "thumbs/487257.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487257/item/krgoods_38_487257_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E487257-000/00?colorDisplayCode=38&sizeDisplayCode=005"
+    "url": "https://www.uniqlo.com/kr/ko/products/E487257-000/00?colorDisplayCode=38&sizeDisplayCode=005",
+    "reason": "size_out",
+    "prev_price": 39900,
+    "current_price": 39900,
+    "in_stock": true,
+    "current_sizes": [
+     "XS",
+     "S",
+     "XXL",
+     "3XL",
+     "4XL"
+    ]
    },
    {
     "code": "486610",
@@ -8241,9 +8241,22 @@
     "price": 19900,
     "old": 29900,
     "discount": 33.4,
+    "sizes": [
+     "L",
+     "XL",
+     "3XL",
+     "4XL"
+    ],
     "thumb": "thumbs/486610.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486610/item/krgoods_07_486610_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E486610-000/01?colorDisplayCode=07&sizeDisplayCode=005"
+    "url": "https://www.uniqlo.com/kr/ko/products/E486610-000/01?colorDisplayCode=07&sizeDisplayCode=005",
+    "reason": "size_out",
+    "prev_price": 19900,
+    "current_price": 19900,
+    "in_stock": true,
+    "current_sizes": [
+     "XL"
+    ]
    },
    {
     "code": "480764",
@@ -8254,9 +8267,24 @@
     "price": 29900,
     "old": 39900,
     "discount": 25.1,
+    "sizes": [
+     "S",
+     "L",
+     "3XL",
+     "4XL"
+    ],
     "thumb": "thumbs/480764.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/480764/item/krgoods_65_480764_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E480764-000/00?colorDisplayCode=65&sizeDisplayCode=005"
+    "url": "https://www.uniqlo.com/kr/ko/products/E480764-000/00?colorDisplayCode=65&sizeDisplayCode=005",
+    "reason": "size_out",
+    "prev_price": 29900,
+    "current_price": 29900,
+    "in_stock": true,
+    "current_sizes": [
+     "S",
+     "3XL",
+     "4XL"
+    ]
    },
    {
     "code": "486117",
@@ -8267,9 +8295,20 @@
     "price": 29900,
     "old": 39900,
     "discount": 25.1,
+    "sizes": [
+     "S",
+     "L"
+    ],
     "thumb": "thumbs/486117.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486117/item/krgoods_08_486117_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E486117-000/01?colorDisplayCode=63&sizeDisplayCode=005"
+    "url": "https://www.uniqlo.com/kr/ko/products/E486117-000/01?colorDisplayCode=63&sizeDisplayCode=005",
+    "reason": "size_out",
+    "prev_price": 29900,
+    "current_price": 29900,
+    "in_stock": true,
+    "current_sizes": [
+     "S"
+    ]
    },
    {
     "code": "486120",
@@ -8280,9 +8319,20 @@
     "price": 29900,
     "old": 39900,
     "discount": 25.1,
+    "sizes": [
+     "XS",
+     "M"
+    ],
     "thumb": "thumbs/486120.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486120/item/krgoods_08_486120_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E486120-000/01?colorDisplayCode=08&sizeDisplayCode=004"
+    "url": "https://www.uniqlo.com/kr/ko/products/E486120-000/01?colorDisplayCode=08&sizeDisplayCode=004",
+    "reason": "size_out",
+    "prev_price": 29900,
+    "current_price": 29900,
+    "in_stock": true,
+    "current_sizes": [
+     "XS"
+    ]
    },
    {
     "code": "488462",
@@ -8293,9 +8343,17 @@
     "price": 19900,
     "old": null,
     "discount": null,
+    "sizes": [
+     "24"
+    ],
     "thumb": "thumbs/488462.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488462/item/krgoods_34_488462_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E488462-000/00?colorDisplayCode=34&sizeDisplayCode=024"
+    "url": "https://www.uniqlo.com/kr/ko/products/E488462-000/00?colorDisplayCode=34&sizeDisplayCode=024",
+    "reason": "sold_out",
+    "prev_price": 19900,
+    "current_price": 19900,
+    "in_stock": false,
+    "current_sizes": []
    },
    {
     "code": "482883",
@@ -8306,9 +8364,17 @@
     "price": 19900,
     "old": null,
     "discount": null,
+    "sizes": [
+     "M"
+    ],
     "thumb": "thumbs/482883.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/482883/item/krgoods_09_482883_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E482883-000/00?colorDisplayCode=09&sizeDisplayCode=004"
+    "url": "https://www.uniqlo.com/kr/ko/products/E482883-000/00?colorDisplayCode=09&sizeDisplayCode=004",
+    "reason": "sold_out",
+    "prev_price": 19900,
+    "current_price": 19900,
+    "in_stock": false,
+    "current_sizes": []
    },
    {
     "code": "486818",
@@ -8319,9 +8385,17 @@
     "price": 79900,
     "old": null,
     "discount": null,
+    "sizes": [
+     "L"
+    ],
     "thumb": "thumbs/486818.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486818/item/krgoods_07_486818_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E486818-000/00?colorDisplayCode=07&sizeDisplayCode=005"
+    "url": "https://www.uniqlo.com/kr/ko/products/E486818-000/00?colorDisplayCode=07&sizeDisplayCode=005",
+    "reason": "sold_out",
+    "prev_price": 79900,
+    "current_price": 79900,
+    "in_stock": false,
+    "current_sizes": []
    },
    {
     "code": "478285",
@@ -8332,9 +8406,23 @@
     "price": 149000,
     "old": 169000,
     "discount": 11.8,
+    "sizes": [
+     "M",
+     "L",
+     "3XL",
+     "4XL"
+    ],
     "thumb": "thumbs/478285.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/478285/item/krgoods_36_478285_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E478285-000/00?colorDisplayCode=09&sizeDisplayCode=005"
+    "url": "https://www.uniqlo.com/kr/ko/products/E478285-000/00?colorDisplayCode=09&sizeDisplayCode=005",
+    "reason": "size_out",
+    "prev_price": 149000,
+    "current_price": 149000,
+    "in_stock": true,
+    "current_sizes": [
+     "M",
+     "4XL"
+    ]
    },
    {
     "code": "486320",
@@ -8345,9 +8433,38 @@
     "price": 29900,
     "old": null,
     "discount": null,
+    "sizes": [
+     "S"
+    ],
     "thumb": "thumbs/486320.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486320/item/krgoods_01_486320_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E486320-000/00?colorDisplayCode=01&sizeDisplayCode=003"
+    "url": "https://www.uniqlo.com/kr/ko/products/E486320-000/00?colorDisplayCode=01&sizeDisplayCode=003",
+    "reason": "sold_out",
+    "prev_price": 29900,
+    "current_price": 29900,
+    "in_stock": false,
+    "current_sizes": []
+   },
+   {
+    "code": "491779",
+    "name": "웜보아스웨트팬츠",
+    "gender": "WOMEN",
+    "kind": "하의",
+    "bucket": "하의",
+    "price": 29900,
+    "old": null,
+    "discount": null,
+    "sizes": [
+     "S"
+    ],
+    "thumb": "thumbs/491779.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491779/item/krgoods_09_491779_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E491779-000/00?colorDisplayCode=39&sizeDisplayCode=003",
+    "reason": "sold_out",
+    "prev_price": 29900,
+    "current_price": 29900,
+    "in_stock": false,
+    "current_sizes": []
    },
    {
     "code": "487263",
@@ -8358,9 +8475,22 @@
     "price": 49900,
     "old": 59900,
     "discount": 16.7,
+    "sizes": [
+     "L",
+     "XL",
+     "XXL",
+     "3XL"
+    ],
     "thumb": "thumbs/487263.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487263/item/krgoods_09_487263_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E487263-000/00?colorDisplayCode=58&sizeDisplayCode=005"
+    "url": "https://www.uniqlo.com/kr/ko/products/E487263-000/00?colorDisplayCode=58&sizeDisplayCode=005",
+    "reason": "size_out",
+    "prev_price": 49900,
+    "current_price": 49900,
+    "in_stock": true,
+    "current_sizes": [
+     "XL"
+    ]
    },
    {
     "code": "486816",
@@ -8371,9 +8501,20 @@
     "price": 29900,
     "old": 39900,
     "discount": 25.1,
+    "sizes": [
+     "L",
+     "XXL"
+    ],
     "thumb": "thumbs/486816.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486816/item/krgoods_09_486816_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E486816-000/00?colorDisplayCode=38&sizeDisplayCode=005"
+    "url": "https://www.uniqlo.com/kr/ko/products/E486816-000/00?colorDisplayCode=38&sizeDisplayCode=005",
+    "reason": "size_out",
+    "prev_price": 29900,
+    "current_price": 29900,
+    "in_stock": true,
+    "current_sizes": [
+     "XXL"
+    ]
    },
    {
     "code": "487516",
@@ -8384,9 +8525,18 @@
     "price": 19900,
     "old": 29900,
     "discount": 33.4,
+    "sizes": [
+     "L",
+     "3XL"
+    ],
     "thumb": "thumbs/487516.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487516/item/krgoods_30_487516_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E487516-000/00?colorDisplayCode=30&sizeDisplayCode=005"
+    "url": "https://www.uniqlo.com/kr/ko/products/E487516-000/00?colorDisplayCode=30&sizeDisplayCode=005",
+    "reason": "sold_out",
+    "prev_price": 19900,
+    "current_price": 19900,
+    "in_stock": false,
+    "current_sizes": []
    },
    {
     "code": "487286",
@@ -8397,9 +8547,17 @@
     "price": 12900,
     "old": null,
     "discount": null,
+    "sizes": [
+     "XL"
+    ],
     "thumb": "thumbs/487286.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487286/item/krgoods_00_487286_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E487286-000/00?colorDisplayCode=00&sizeDisplayCode=006"
+    "url": "https://www.uniqlo.com/kr/ko/products/E487286-000/00?colorDisplayCode=00&sizeDisplayCode=006",
+    "reason": "sold_out",
+    "prev_price": 12900,
+    "current_price": 12900,
+    "in_stock": false,
+    "current_sizes": []
    },
    {
     "code": "487420",
@@ -8410,9 +8568,39 @@
     "price": 59900,
     "old": null,
     "discount": null,
+    "sizes": [
+     "XL"
+    ],
     "thumb": "thumbs/487420.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487420/item/krgoods_09_487420_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E487420-000/00?colorDisplayCode=09&sizeDisplayCode=006"
+    "url": "https://www.uniqlo.com/kr/ko/products/E487420-000/00?colorDisplayCode=09&sizeDisplayCode=006",
+    "reason": "sold_out",
+    "prev_price": 59900,
+    "current_price": 59900,
+    "in_stock": false,
+    "current_sizes": []
+   },
+   {
+    "code": "489763",
+    "name": "플란넬이지팬츠(깅엄)",
+    "gender": "WOMEN",
+    "kind": "하의",
+    "bucket": "하의",
+    "price": 19900,
+    "old": null,
+    "discount": null,
+    "sizes": [
+     "S",
+     "M"
+    ],
+    "thumb": "thumbs/489763.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/489763/item/krgoods_03_489763_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E489763-000/00?colorDisplayCode=03&sizeDisplayCode=004",
+    "reason": "sold_out",
+    "prev_price": 19900,
+    "current_price": 19900,
+    "in_stock": false,
+    "current_sizes": []
    },
    {
     "code": "488222",
@@ -8423,9 +8611,17 @@
     "price": 39900,
     "old": null,
     "discount": null,
+    "sizes": [
+     "L"
+    ],
     "thumb": "thumbs/488222.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488222/item/krgoods_01_488222_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E488222-000/00?colorDisplayCode=39&sizeDisplayCode=005"
+    "url": "https://www.uniqlo.com/kr/ko/products/E488222-000/00?colorDisplayCode=39&sizeDisplayCode=005",
+    "reason": "sold_out",
+    "prev_price": 39900,
+    "current_price": 39900,
+    "in_stock": false,
+    "current_sizes": []
    }
   ]
  }
