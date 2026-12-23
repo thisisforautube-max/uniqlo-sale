@@ -114,12 +114,15 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
 }
 .count-total{font-weight:500;color:var(--quiet);margin-left:2px}
 .spacer{flex:1 1 auto}
-.toggle-btn,.sort-btn{
+.toggle-btn{
   flex:0 0 auto;border:1px solid var(--line-strong);background:var(--card);color:var(--sub);
   border-radius:999px;height:28px;padding:0 10px;font-size:11.5px;font-weight:700;
   line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;
 }
-.toggle-btn:active,.sort-btn:active{transform:scale(.97)}
+.toggle-btn:active{transform:scale(.97)}
+.sort-row{display:flex;gap:6px;margin-top:6px}
+.select-wrap.sort{flex:1 1 auto}
+.select-wrap.sort select{height:34px;font-size:13px;font-weight:700}
 .toggle-btn.on{background:var(--green-bg);border-color:var(--green-line);color:var(--green)}
 
 /* ---------- main ---------- */
@@ -192,6 +195,7 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
 }
 .code-line{font-size:11px;color:var(--quiet);font-weight:500}
 .code-line b{font-weight:700;color:var(--sub)}
+.cut-from{color:var(--quiet);font-weight:500;white-space:nowrap}
 .price-row{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:3px}
 .sale{font-size:16px;font-weight:800;letter-spacing:-.02em}
 .orig{font-size:11.5px;color:var(--quiet);text-decoration:line-through}
@@ -299,7 +303,17 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
       <span class="count-pill" id="countPill">0개 표시 중</span>
       <span class="spacer"></span>
       <button class="toggle-btn" id="only4910Btn" type="button" aria-pressed="false">4910 더 싼 것만</button>
-      <button class="sort-btn" id="sortBtn" type="button">할인율 높은순 ↕</button>
+    </div>
+    <div class="sort-row">
+      <div class="select-wrap sort">
+        <select id="sortSelect" aria-label="정렬 기준">
+          <option value="disc">할인율 높은순</option>
+          <option value="cut_new">할인 시작 최근순</option>
+          <option value="cut_old">할인 시작 오래된순</option>
+          <option value="low">가격 낮은순</option>
+          <option value="high">가격 높은순</option>
+        </select>
+      </div>
     </div>
   </div>
 </header>
@@ -321,8 +335,8 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
   'use strict';
 
   var SORT_KEY = 'uniqlo_sort';
-  var SORT_ORDER = ['disc', 'low', 'high'];
-  var SORT_LABEL = { disc: '할인율 높은순 ↕', low: '가격 낮은순 ↕', high: '가격 높은순 ↕' };
+  var SORT_ORDER = ['disc', 'cut_new', 'cut_old', 'low', 'high'];
+  var SORT_LABEL = { disc: '할인율 높은순', cut_new: '할인 시작 최근순', cut_old: '할인 시작 오래된순', low: '가격 낮은순', high: '가격 높은순' };
   var BUCKET_ORDER = ['아우터', '니트', '셔츠·티', '이너웨어', '하의', '원피스', '잡화'];
 
   function loadSort() {
@@ -346,7 +360,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     reset: document.getElementById('resetBtn'),
     count: document.getElementById('countPill'),
     only4910: document.getElementById('only4910Btn'),
-    sort: document.getElementById('sortBtn'),
+    sort: document.getElementById('sortSelect'),
     status: document.getElementById('status'),
     content: document.getElementById('content'),
     topbar: document.getElementById('topbar')
@@ -473,7 +487,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
 
     el.only4910.classList.toggle('on', !!state.only4910);
     el.only4910.setAttribute('aria-pressed', state.only4910 ? 'true' : 'false');
-    el.sort.textContent = SORT_LABEL[state.sort];
+    el.sort.value = state.sort;
   }
 
   function match(p) {
@@ -491,6 +505,20 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     if (state.sort === 'high') {
       if (a.price !== b.price) return b.price - a.price;
       return (b.discount || 0) - (a.discount || 0);
+    }
+    // 할인 시작 최근순 / 오래된순 (날짜 없는 항목은 맨 뒤, 동률은 할인율 높은순 → 가격 낮은순)
+    if (state.sort === 'cut_new' || state.sort === 'cut_old') {
+      var ca = a.cut_date || '', cb = b.cut_date || '';
+      if (!ca !== !cb) return ca ? -1 : 1;
+      if (ca !== cb) {
+        var diff = ca < cb ? -1 : 1;
+        return state.sort === 'cut_new' ? -diff : diff;
+      }
+      var cda = (a.discount == null) ? -1 : a.discount;
+      var cdb = (b.discount == null) ? -1 : b.discount;
+      if (cda !== cdb) return cdb - cda;
+      if (a.price !== b.price) return a.price - b.price;
+      return String(a.code).localeCompare(String(b.code));
     }
     // 할인율 높은순 (모르면 뒤로)
     var da = (a.discount == null) ? -1 : a.discount;
@@ -513,6 +541,17 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
   function badge(p) {
     if (p.discount == null) return '<span class="disc-badge sale">가격인하</span>';
     return '<span class="disc-badge">' + fmtDisc(p.discount) + '%</span>';
+  }
+
+  function fmtCutShort(cut) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(cut || ''));
+    if (!m) return '';
+    return m[1].slice(2) + '.' + m[2] + '.' + m[3];
+  }
+  function cutDateHTML(p) {
+    var short = fmtCutShort(p.cut_date);
+    if (!short) return '';
+    return ' <span class="cut-from" title="' + esc(p.cut_date) + '부터 가격인하">· ' + short + '부터</span>';
   }
 
   function c4910HTML(p) {
@@ -566,7 +605,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
         '<div class="card-body">' +
           '<div class="meta">' + esc(meta) + '</div>' +
           '<div class="pname">' + esc(p.name) + '</div>' +
-          '<div class="code-line">품번 <b>' + esc(p.code) + '</b></div>' +
+          '<div class="code-line">품번 <b>' + esc(p.code) + '</b>' + cutDateHTML(p) + '</div>' +
           priceRow +
           change +
           sizesHTML(p) +
@@ -647,7 +686,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     if (visible.length) {
       html.push('<section class="section" id="sec-list">' +
         '<div class="list-head"><h2>👕 공홈 가격인하 <span class="sub-cnt">' + visible.length + '개</span></h2>' +
-        '<span class="sec-note">' + SORT_LABEL[state.sort].replace(' ↕', '') + '</span></div>' +
+        '<span class="sec-note">' + esc(SORT_LABEL[state.sort]) + '</span></div>' +
         '<div class="cards">' + visible.map(function (p) { return cardHTML(p, null); }).join('') + '</div>' +
         '</section>');
     } else if (!html.length || all.length) {
@@ -668,7 +707,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
       ((state.gender || state.cat || state.only4910) ? '<span class="count-total"> / 전체 ' + total + '개</span>' : '');
 
     el.only4910.classList.toggle('on', !!state.only4910);
-    el.sort.textContent = SORT_LABEL[state.sort];
+    el.sort.value = state.sort;
     updateHdrVar();
   }
 
@@ -703,13 +742,14 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     saveSort();
     el.gender.value = '';
     el.cat.value = '';
+    el.sort.value = 'disc';
     if (state.data) { populateFilters(); render(); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function toggleSort() {
-    var i = SORT_ORDER.indexOf(state.sort);
-    state.sort = SORT_ORDER[(i + 1) % SORT_ORDER.length];
+  function onSortChange() {
+    var v = el.sort.value;
+    state.sort = SORT_ORDER.indexOf(v) >= 0 ? v : 'disc';
     saveSort();
     if (state.data) render();
   }
@@ -738,7 +778,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
   el.reset.addEventListener('click', resetAll);
   el.home.addEventListener('click', resetAll);
   el.only4910.addEventListener('click', toggle4910);
-  el.sort.addEventListener('click', toggleSort);
+  el.sort.addEventListener('change', onSortChange);
   el.refresh.addEventListener('click', function () { loadData(true); });
 
   if ('ResizeObserver' in window) {
