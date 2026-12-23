@@ -1,9 +1,9 @@
-/* 유니클로 가격인하 PWA Service Worker
+/* 유니클로 가격인하 PWA Service Worker (v4: 사이즈 칩 스타일 통일)
  * - data.json : network-first (최신 데이터 우선, 오프라인일 때 캐시)
  * - 페이지/정적 파일 : network-first for navigation, cache-first for others
  * - 외부 이미지(image.uniqlo.com 등)는 그대로 통과
  */
-var CACHE_NAME = 'uniqlo-pwa-v3';
+var CACHE_NAME = 'uniqlo-pwa-v4';
 var APP_SHELL = [
   './',
   './index.html',
