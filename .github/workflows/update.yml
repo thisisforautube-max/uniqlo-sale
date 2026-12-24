@@ -2,12 +2,12 @@ name: 유니클로 가격인하 자동 갱신
 
 on:
   schedule:
-    - cron: '0 0 * * *'   # 09:00 KST
-    - cron: '0 9 * * *'   # 18:00 KST (최종: prev_day_snapshot.json 갱신)
+    - cron: '0 18 * * *'   # 03:00 KST (전날 18:00 UTC) — data.json만 갱신
+    - cron: '0 6 * * *'    # 15:00 KST (06:00 UTC) — 최종: prev_day_snapshot.json 갱신
   workflow_dispatch:
     inputs:
       finalize_day:
-        description: '전일 최종 스냅샷까지 갱신 (18시 최종 실행과 동일)'
+        description: '전일 최종 스냅샷까지 갱신 (15시 최종 실행과 동일)'
         required: false
         type: boolean
         default: false
@@ -44,8 +44,8 @@ jobs:
       - name: Scrape Uniqlo KR sale items
         shell: bash
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "0 9 * * *" ]; then
-            echo "::notice::18:00 KST 실행 → --finalize-day"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "0 6 * * *" ]; then
+            echo "::notice::15:00 KST 실행 → --finalize-day"
             python scrape.py --finalize-day
           elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.finalize_day }}" = "true" ]; then
             echo "::notice::수동 실행 (finalize_day=true) → --finalize-day"
