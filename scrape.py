@@ -20,8 +20,8 @@
 
 실행
 ----
-    python3 scrape.py                 # 09:00 KST: data.json만 갱신 (전일 최종 스냅샷 유지)
-    python3 scrape.py --finalize-day  # 18:00 KST: data.json 갱신 + prev_day_snapshot.json 갱신
+    python3 scrape.py                 # 03:00 KST: data.json만 갱신 (전일 최종 스냅샷 유지)
+    python3 scrape.py --finalize-day  # 15:00 KST: data.json 갱신 + prev_day_snapshot.json 갱신
 """
 from __future__ import annotations
 
@@ -935,7 +935,7 @@ def slim_special(p: Dict[str, Any], extra: Optional[Dict[str, Any]] = None) -> D
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="유니클로 가격인하 PWA 데이터 수집")
     ap.add_argument("--finalize-day", action="store_true",
-                    help="18:00 KST 최종 실행: prev_day_snapshot.json을 이번 수집본으로 갱신")
+                    help="15:00 KST 최종 실행: prev_day_snapshot.json을 이번 수집본으로 갱신")
     ap.add_argument("--no-4910", action="store_true", help="4910 비교 생략(디버그)")
     args = ap.parse_args(argv)
 

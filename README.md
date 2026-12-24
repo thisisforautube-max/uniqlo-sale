@@ -1,6 +1,6 @@
 # 👕 유니클로 가격인하 PWA
 
-한국 유니클로 공홈의 **가격인하(세일) 상품** 중 **남성·공용·여성**, 사이즈 **상의 L / 하의 82(32)·S·M·L 표기 하의는 M·L / 잡화 아무 사이즈** 재고가 있는 품번(남성·공용)과 **재고 있는 사이즈가 1개 이상인 모든 여성(WOMEN) 품번**(GU 제외)을 매일 **09:00 · 18:00(한국시간)** 자동으로 모아, 안드로이드 폰 홈 화면에 앱처럼 설치해 보는 웹앱(PWA)입니다.
+한국 유니클로 공홈의 **가격인하(세일) 상품** 중 **남성·공용·여성**, 사이즈 **상의 L / 하의 82(32)·S·M·L 표기 하의는 M·L / 잡화 아무 사이즈** 재고가 있는 품번(남성·공용)과 **재고 있는 사이즈가 1개 이상인 모든 여성(WOMEN) 품번**(GU 제외)을 매일 **03:00 · 15:00(한국시간)** 자동으로 모아, 안드로이드 폰 홈 화면에 앱처럼 설치해 보는 웹앱(PWA)입니다.
 
 - 상단 고정 헤더: 제목(누르면 **필터·정렬 초기화 + 맨 위로**), 최종 갱신 시각, **성별·카테고리 드롭박스 필터**, **`4910 더 싼 것만` 토글**, **정렬 드롭박스**(`할인율 높은순`(기본) · `할인 시작 최근순` · `할인 시작 오래된순` · `가격 낮은순` · `가격 높은순`, `sessionStorage` 저장)
 - 맨 위 **`*특이사항`**: 전일 최종 스냅샷(`prev_day_snapshot.json`) 대비 **신규 가격인하 / 추가 인하 / 품절(내려감)** — 작은 썸네일(56px / 48px)과 함께 표시
@@ -21,11 +21,11 @@
 | `sw.js` | Service Worker (`data.json` 네트워크 우선, 정적 파일 캐시) |
 | `icon-192.png` · `icon-512.png` | 앱 아이콘 (UQ SALE) |
 | `data.json` | 현재 목록 + `*특이사항` 데이터 |
-| `prev_day_snapshot.json` | 전일 최종 기준 스냅샷 (18시 최종 실행에서만 갱신) |
+| `prev_day_snapshot.json` | 전일 최종 기준 스냅샷 (15시 최종 실행에서만 갱신) |
 | `price_ref.json` | 품번별 '인하 전' 가격 기준표 (2026-12-15·12-17·12-18·12-22 공홈 가격 기준으로 시드) |
 | `thumbs/` | 상품 썸네일 (160×160 JPEG, 없으면 외부 이미지로 대체) |
 | `scrape.py` · `requirements.txt` | 수집 스크립트와 의존성 |
-| `.github/workflows/update.yml` | 09:00·18:00 KST 자동 수집 → 커밋 → GitHub Pages 배포 |
+| `.github/workflows/update.yml` | 03:00·15:00 KST 자동 수집 → 커밋 → GitHub Pages 배포 |
 
 ## GitHub Pages로 배포하기
 
@@ -36,10 +36,10 @@
 
 > `.github/workflows/update.yml`은 Pickle의 GitHub 연결 권한에 `workflows` 권한이 없어 푸시가 거절될 수 있습니다. 그 경우 저장소 웹 UI에서 **Add file → Create new file**로 `.github/workflows/update.yml`을 만들고 같은 내용을 붙여넣으면 됩니다.
 
-이후 매일 **09:00 · 18:00 KST**에 자동으로 돌아갑니다. (GitHub Actions 스케줄은 몇 분 늦게 시작될 수 있습니다)
-- 09:00 실행: `data.json`만 갱신 (전일 최종 스냅샷은 어제 18:00 기준 유지)
-- 18:00 실행: `data.json` 갱신 + `--finalize-day`로 `prev_day_snapshot.json`을 오늘 18:00 수집본으로 갱신
-- 수동 실행 시 `finalize_day`를 켜면 18시 최종 실행처럼 스냅샷까지 갱신합니다.
+이후 매일 **03:00 · 15:00 KST**에 자동으로 돌아갑니다. (GitHub Actions 스케줄은 몇 분 늦게 시작될 수 있습니다)
+- 03:00 실행: `data.json`만 갱신 (전일 최종 스냅샷은 어제 15:00 기준 유지)
+- 15:00 실행: `data.json` 갱신 + `--finalize-day`로 `prev_day_snapshot.json`을 오늘 15:00 수집본으로 갱신
+- 수동 실행 시 `finalize_day`를 켜면 15시 최종 실행처럼 스냅샷까지 갱신합니다.
 
 ## 안드로이드 '홈 화면에 추가' (3줄)
 
@@ -61,8 +61,8 @@ python3 -m http.server 8000
 
 ```bash
 pip install -r requirements.txt
-python3 scrape.py                # 09:00용: data.json만 갱신
-python3 scrape.py --finalize-day # 18:00 최종용: data.json + prev_day_snapshot.json 갱신
+python3 scrape.py                # 03:00용: data.json만 갱신
+python3 scrape.py --finalize-day # 15:00 최종용: data.json + prev_day_snapshot.json 갱신
 ```
 
 - 유니클로 KR 커머스 API v5의 세일 피드(`flagCodes=discount,limitedOffer`)를 전 페이지 순회하고, 남성·공용·여성(GU 제외) 품번의 가격그룹별 재고(`l2s?withStocks=true`)를 확인합니다.
