@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-24 01:02 KST",
- "generated_at_iso": "2026-12-24T01:02:43+09:00",
+ "generated_at": "2026-12-24 09:35 KST",
+ "generated_at_iso": "2026-12-24T09:35:32+09:00",
  "prev_label": "12/23 18:49 최종",
  "count": 262,
  "counts": {
@@ -8,7 +8,7 @@
   "men": 66,
   "unisex": 75,
   "women": 121,
-  "with4910": 75,
+  "with4910": 76,
   "discount_known": 111
  },
  "products": [
@@ -1042,7 +1042,13 @@
     "2026/12/18부터 2026/12/31까지 기간한정가격"
    ],
    "cut_date": "2026-12-18",
-   "o4910": null
+   "o4910": {
+    "price": 24410,
+    "raw": 29400,
+    "url": "https://www.4910.kr/goods/52750751",
+    "market": "LUXURYJP",
+    "lead": 4
+   }
   },
   {
    "code": "453754",
@@ -2526,11 +2532,11 @@
    ],
    "cut_date": "2026-12-15",
    "o4910": {
-    "price": 34450,
-    "raw": 41500,
-    "url": "https://www.4910.kr/goods/78491265",
-    "market": "모에모에",
-    "lead": 0
+    "price": 34200,
+    "raw": 41200,
+    "url": "https://www.4910.kr/goods/76441605",
+    "market": "LUXURYJP",
+    "lead": 4
    }
   },
   {
@@ -2831,7 +2837,6 @@
    "size": "M",
    "sizes": [
     "XS",
-    "S",
     "M"
    ],
    "old": 49900,
@@ -3119,7 +3124,6 @@
    "sizes": [
     "XS",
     "S",
-    "M",
     "L",
     "XL",
     "XXL"
@@ -3332,8 +3336,7 @@
     "85",
     "88",
     "91",
-    "95",
-    "105"
+    "95"
    ],
    "old": 59900,
    "price": 49900,
@@ -3554,11 +3557,11 @@
    ],
    "cut_date": "2026-12-15",
    "o4910": {
-    "price": 121600,
+    "price": 122000,
     "raw": 152000,
-    "url": "https://www.4910.kr/goods/76438593",
-    "market": "모에모에",
-    "lead": 2
+    "url": "https://www.4910.kr/goods/76440743",
+    "market": "일본쵸루상",
+    "lead": 1
    }
   },
   {
@@ -4074,10 +4077,9 @@
    "kind": "하의",
    "bucket": "하의",
    "category": "Effortless Charm",
-   "size": "XL",
+   "size": "XXL",
    "sizes": [
     "S",
-    "XL",
     "XXL",
     "3XL"
    ],
@@ -4085,7 +4087,7 @@
    "price": 5000,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E487044-000/00?colorDisplayCode=00&sizeDisplayCode=006",
+   "url": "https://www.uniqlo.com/kr/ko/products/E487044-000/00?colorDisplayCode=00&sizeDisplayCode=007",
    "img": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/487044/item/goods_00_487044_3x4.jpg",
    "thumb": "thumbs/487044.jpg",
    "flags": [
@@ -5285,16 +5287,17 @@
    "kind": "하의",
    "bucket": "하의",
    "category": "UNIQLO and JW ANDERSON",
-   "size": "S",
+   "size": "M",
    "sizes": [
     "XS",
-    "S"
+    "S",
+    "M"
    ],
    "old": null,
    "price": 19900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E488084-000/00?colorDisplayCode=37&sizeDisplayCode=003",
+   "url": "https://www.uniqlo.com/kr/ko/products/E488084-000/00?colorDisplayCode=37&sizeDisplayCode=004",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488084/item/krgoods_37_488084_3x4.jpg",
    "thumb": "thumbs/488084.jpg",
    "flags": [
@@ -5493,6 +5496,31 @@
     "2026/12/22부터 가격인하"
    ],
    "cut_date": "2026-12-22",
+   "o4910": null
+  },
+  {
+   "code": "489763",
+   "pid": "E489763-000",
+   "name": "플란넬이지팬츠(깅엄)",
+   "gender": "WOMEN",
+   "kind": "하의",
+   "bucket": "하의",
+   "category": "팬츠",
+   "size": "S",
+   "sizes": [
+    "S"
+   ],
+   "old": null,
+   "price": 19900,
+   "discount": null,
+   "saving": null,
+   "url": "https://www.uniqlo.com/kr/ko/products/E489763-000/00?colorDisplayCode=03&sizeDisplayCode=003",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/489763/item/krgoods_03_489763_3x4.jpg",
+   "thumb": "thumbs/489763.jpg",
+   "flags": [
+    "2026/12/15부터 가격인하"
+   ],
+   "cut_date": "2026-12-15",
    "o4910": null
   },
   {
@@ -6132,7 +6160,6 @@
    "category": "파카 & 블루종",
    "size": "M",
    "sizes": [
-    "XS",
     "S",
     "M",
     "L"
@@ -6148,31 +6175,6 @@
     "2026/12/15부터 가격인하"
    ],
    "cut_date": "2026-12-15",
-   "o4910": null
-  },
-  {
-   "code": "488187",
-   "pid": "E488187-000",
-   "name": "램스울크루넥스웨터",
-   "gender": "WOMEN",
-   "kind": "상의",
-   "bucket": "니트",
-   "category": "니트",
-   "size": "XS",
-   "sizes": [
-    "XS"
-   ],
-   "old": null,
-   "price": 29900,
-   "discount": null,
-   "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E488187-000/00?colorDisplayCode=15&sizeDisplayCode=002",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488187/item/krgoods_15_488187_3x4.jpg",
-   "thumb": "thumbs/488187.jpg",
-   "flags": [
-    "2026/12/22부터 가격인하"
-   ],
-   "cut_date": "2026-12-22",
    "o4910": null
   },
   {
@@ -6624,7 +6626,6 @@
     "M",
     "L",
     "XL",
-    "XXL",
     "3XL"
    ],
    "old": null,
@@ -7044,9 +7045,8 @@
    "kind": "하의",
    "bucket": "하의",
    "category": "후리스",
-   "size": "M",
+   "size": "L",
    "sizes": [
-    "M",
     "L",
     "XL"
    ],
@@ -7054,7 +7054,7 @@
    "price": 39900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E492483-000/00?colorDisplayCode=69&sizeDisplayCode=004",
+   "url": "https://www.uniqlo.com/kr/ko/products/E492483-000/00?colorDisplayCode=69&sizeDisplayCode=005",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492483/item/krgoods_69_492483_3x4.jpg",
    "thumb": "thumbs/492483.jpg",
    "flags": [
@@ -7150,8 +7150,8 @@
    "price": 49900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E487185-000/00?colorDisplayCode=30&sizeDisplayCode=004",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487185/item/krgoods_30_487185_3x4.jpg",
+   "url": "https://www.uniqlo.com/kr/ko/products/E487185-000/00?colorDisplayCode=56&sizeDisplayCode=004",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487185/item/krgoods_56_487185_3x4.jpg",
    "thumb": "thumbs/487185.jpg",
    "flags": [
     "2026/12/22부터 가격인하"
@@ -7297,7 +7297,6 @@
    "category": "니트",
    "size": "M",
    "sizes": [
-    "XS",
     "S",
     "M",
     "L",
@@ -7451,8 +7450,7 @@
     "S",
     "M",
     "L",
-    "XL",
-    "XXL"
+    "XL"
    ],
    "old": null,
    "price": 49900,
@@ -7497,7 +7495,7 @@
     "raw": 48500,
     "url": "https://www.4910.kr/goods/76762639",
     "market": "LUXURYJP",
-    "lead": 3
+    "lead": 4
    }
   },
   {
@@ -7678,7 +7676,6 @@
    "size": "M",
    "sizes": [
     "XS",
-    "S",
     "M",
     "L",
     "XL",
@@ -7778,8 +7775,8 @@
    ],
    "cut_date": "2026-11-17",
    "o4910": {
-    "price": 47840,
-    "raw": 59800,
+    "price": 41200,
+    "raw": 51500,
     "url": "https://www.4910.kr/goods/76475237",
     "market": "LUXURYJP",
     "lead": 4
@@ -8116,6 +8113,27 @@
     "current_sizes": []
    },
    {
+    "code": "488187",
+    "name": "램스울크루넥스웨터",
+    "gender": "WOMEN",
+    "kind": "상의",
+    "bucket": "니트",
+    "price": 29900,
+    "old": null,
+    "discount": null,
+    "sizes": [
+     "XS"
+    ],
+    "thumb": "thumbs/488187.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488187/item/krgoods_15_488187_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E488187-000/00?colorDisplayCode=15&sizeDisplayCode=002",
+    "reason": "sold_out",
+    "prev_price": 29900,
+    "current_price": 29900,
+    "in_stock": false,
+    "current_sizes": []
+   },
+   {
     "code": "487526",
     "name": "레이온블라우스(스트라이프)",
     "gender": "WOMEN",
@@ -8250,13 +8268,11 @@
     "thumb": "thumbs/486610.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486610/item/krgoods_07_486610_3x4.jpg",
     "url": "https://www.uniqlo.com/kr/ko/products/E486610-000/01?colorDisplayCode=07&sizeDisplayCode=005",
-    "reason": "size_out",
+    "reason": "sold_out",
     "prev_price": 19900,
     "current_price": 19900,
-    "in_stock": true,
-    "current_sizes": [
-     "XL"
-    ]
+    "in_stock": false,
+    "current_sizes": []
    },
    {
     "code": "480764",
@@ -8420,7 +8436,6 @@
     "current_price": 149000,
     "in_stock": true,
     "current_sizes": [
-     "M",
      "4XL"
     ]
    },
@@ -8577,28 +8592,6 @@
     "reason": "sold_out",
     "prev_price": 59900,
     "current_price": 59900,
-    "in_stock": false,
-    "current_sizes": []
-   },
-   {
-    "code": "489763",
-    "name": "플란넬이지팬츠(깅엄)",
-    "gender": "WOMEN",
-    "kind": "하의",
-    "bucket": "하의",
-    "price": 19900,
-    "old": null,
-    "discount": null,
-    "sizes": [
-     "S",
-     "M"
-    ],
-    "thumb": "thumbs/489763.jpg",
-    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/489763/item/krgoods_03_489763_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E489763-000/00?colorDisplayCode=03&sizeDisplayCode=004",
-    "reason": "sold_out",
-    "prev_price": 19900,
-    "current_price": 19900,
     "in_stock": false,
     "current_sizes": []
    },
