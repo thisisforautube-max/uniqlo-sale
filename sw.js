@@ -1,9 +1,9 @@
-/* 유니클로 가격인하 PWA Service Worker (v5: 품절(내려감) 기본 접힘 토글)
+/* 유니클로 가격인하 PWA Service Worker (v6: 사진 위 배지 제거 · 사이즈 칩 대비 강화)
  * - data.json : network-first (최신 데이터 우선, 오프라인일 때 캐시)
  * - 페이지/정적 파일 : network-first for navigation, cache-first for others
  * - 외부 이미지(image.uniqlo.com 등)는 그대로 통과
  */
-var CACHE_NAME = 'uniqlo-pwa-v5';
+var CACHE_NAME = 'uniqlo-pwa-v6';
 var APP_SHELL = [
   './',
   './index.html',
