@@ -1,9 +1,9 @@
-/* 유니클로 가격인하 PWA Service Worker (v7: 갱신 시각 문구 03:00·15:00 반영)
+/* 유니클로 가격인하 PWA Service Worker (v8: 사이즈 칩 최소 폭 확대 — 삼성 인터넷 강제 다크모드 S·L 반전 수정 · color-scheme 메타)
  * - data.json : network-first (최신 데이터 우선, 오프라인일 때 캐시)
  * - 페이지/정적 파일 : network-first for navigation, cache-first for others
  * - 외부 이미지(image.uniqlo.com 등)는 그대로 통과
  */
-var CACHE_NAME = 'uniqlo-pwa-v7';
+var CACHE_NAME = 'uniqlo-pwa-v8';
 var APP_SHELL = [
   './',
   './index.html',
