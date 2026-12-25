@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-25 07:46 KST",
- "generated_at_iso": "2026-12-25T07:46:02+09:00",
+ "generated_at": "2026-12-25 10:03 KST",
+ "generated_at_iso": "2026-12-25T10:03:00+09:00",
  "prev_label": "12/24 18:50 최종",
- "count": 260,
+ "count": 259,
  "counts": {
-  "total": 260,
-  "men": 66,
+  "total": 259,
+  "men": 65,
   "unisex": 73,
   "women": 121,
   "with4910": 54,
-  "discount_known": 113
+  "discount_known": 112
  },
  "products": [
   {
@@ -439,7 +439,6 @@
    "sizes": [
     "XS",
     "S",
-    "M",
     "L",
     "XXL",
     "3XL",
@@ -1005,33 +1004,6 @@
     "market": "LUXURYJP",
     "lead": 0
    }
-  },
-  {
-   "code": "470118",
-   "pid": "E470118-000",
-   "name": "PUFFTECH파카",
-   "gender": "MEN",
-   "kind": "상의",
-   "bucket": "아우터",
-   "category": "경량 패딩 (PUFFTECH)",
-   "size": "L",
-   "sizes": [
-    "S",
-    "M",
-    "L"
-   ],
-   "old": 89900,
-   "price": 59900,
-   "discount": 33.4,
-   "saving": 30000,
-   "url": "https://www.uniqlo.com/kr/ko/products/E470118-000/00?colorDisplayCode=01&sizeDisplayCode=005",
-   "img": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/470118/item/goods_01_470118_3x4.jpg",
-   "thumb": "thumbs/470118.jpg",
-   "flags": [
-    "2026/12/25부터 2027/01/07까지 기간한정가격"
-   ],
-   "cut_date": "2026-12-25",
-   "o4910": null
   },
   {
    "code": "489110",
@@ -2503,8 +2475,7 @@
     "S",
     "M",
     "L",
-    "XL",
-    "3XL"
+    "XL"
    ],
    "old": 49900,
    "price": 39900,
@@ -4141,8 +4112,8 @@
    "price": 9900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E469740-000/00?colorDisplayCode=00&sizeDisplayCode=004",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469740/item/krgoods_00_469740_3x4.jpg",
+   "url": "https://www.uniqlo.com/kr/ko/products/E469740-000/00?colorDisplayCode=12&sizeDisplayCode=004",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469740/item/krgoods_12_469740_3x4.jpg",
    "thumb": "thumbs/469740.jpg",
    "flags": [
     "2026/12/25부터 2026/12/31까지 기간한정가격"
@@ -4172,8 +4143,8 @@
    "price": 9900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E469742-000/00?colorDisplayCode=02&sizeDisplayCode=004",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469742/item/krgoods_02_469742_3x4.jpg",
+   "url": "https://www.uniqlo.com/kr/ko/products/E469742-000/00?colorDisplayCode=00&sizeDisplayCode=004",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469742/item/krgoods_00_469742_3x4.jpg",
    "thumb": "thumbs/469742.jpg",
    "flags": [
     "2026/12/25부터 2026/12/31까지 기간한정가격"
@@ -5481,8 +5452,7 @@
     "XS",
     "S",
     "M",
-    "L",
-    "XL"
+    "L"
    ],
    "old": null,
    "price": 19900,
@@ -5727,8 +5697,8 @@
    "price": 29900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E485310-000/00?colorDisplayCode=10&sizeDisplayCode=004",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/485310/item/krgoods_10_485310_3x4.jpg",
+   "url": "https://www.uniqlo.com/kr/ko/products/E485310-000/00?colorDisplayCode=04&sizeDisplayCode=004",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/485310/item/krgoods_04_485310_3x4.jpg",
    "thumb": "thumbs/485310.jpg",
    "flags": [
     "2026/12/22부터 가격인하"
@@ -6368,8 +6338,8 @@
    "price": 39900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E450536-000/00?colorDisplayCode=03&sizeDisplayCode=005",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/450536/item/krgoods_03_450536_3x4.jpg",
+   "url": "https://www.uniqlo.com/kr/ko/products/E450536-000/00?colorDisplayCode=69&sizeDisplayCode=005",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/450536/item/krgoods_69_450536_3x4.jpg",
    "thumb": "thumbs/450536.jpg",
    "flags": [
     "2026/12/25부터 2027/01/07까지 기간한정가격"
@@ -6962,18 +6932,17 @@
    "kind": "상의",
    "bucket": "아우터",
    "category": "UNIQLO and JW ANDERSON",
-   "size": "M",
+   "size": "S",
    "sizes": [
     "XS",
     "S",
-    "M",
     "XL"
    ],
    "old": null,
    "price": 49900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E487427-001/00?colorDisplayCode=37&sizeDisplayCode=004",
+   "url": "https://www.uniqlo.com/kr/ko/products/E487427-001/00?colorDisplayCode=37&sizeDisplayCode=003",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487427001/item/krgoods_37_487427001_3x4.jpg",
    "thumb": "thumbs/487427.jpg",
    "flags": [
@@ -7147,8 +7116,7 @@
    "category": "UNIQLO and JW ANDERSON",
    "size": "S",
    "sizes": [
-    "S",
-    "L"
+    "S"
    ],
    "old": null,
    "price": 49900,
@@ -7162,10 +7130,10 @@
    ],
    "cut_date": "2026-11-17",
    "o4910": {
-    "price": 36030,
-    "raw": 43400,
-    "url": "https://www.4910.kr/goods/78582348",
-    "market": "woolaa7",
+    "price": 37020,
+    "raw": 44600,
+    "url": "https://www.4910.kr/goods/77134184",
+    "market": "사쿠라니폰",
     "lead": 0
    }
   },
@@ -7216,8 +7184,7 @@
     "S",
     "M",
     "L",
-    "XL",
-    "XXL"
+    "XL"
    ],
    "old": null,
    "price": 49900,
@@ -7557,7 +7524,6 @@
    "size": "M",
    "sizes": [
     "XS",
-    "S",
     "M",
     "L"
    ],
@@ -7804,11 +7770,11 @@
    ],
    "cut_date": "2026-12-15",
    "o4910": {
-    "price": 114240,
-    "raw": 142800,
+    "price": 99200,
+    "raw": 124000,
     "url": "https://www.4910.kr/goods/76373629",
     "market": "모에모에",
-    "lead": 1
+    "lead": 2
    }
   },
   {
@@ -7844,7 +7810,7 @@
    "kind": "상의",
    "bucket": "아우터",
    "category": "재킷",
-   "size": "3XL",
+   "size": "XXL",
    "sizes": [
     "XXL",
     "3XL"
@@ -7853,8 +7819,8 @@
    "price": 149000,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E487425-000/00?colorDisplayCode=39&sizeDisplayCode=008",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487425/item/krgoods_39_487425_3x4.jpg",
+   "url": "https://www.uniqlo.com/kr/ko/products/E487425-000/00?colorDisplayCode=57&sizeDisplayCode=007",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487425/item/krgoods_57_487425_3x4.jpg",
    "thumb": "thumbs/487425.jpg",
    "flags": [
     "2026/11/24부터 가격인하"
@@ -7917,25 +7883,6 @@
     "thumb": "thumbs/461013.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/461013/item/goods_09_461013_3x4.jpg",
     "url": "https://www.uniqlo.com/kr/ko/products/E461013-000/00?colorDisplayCode=09&sizeDisplayCode=005",
-    "o4910": null
-   },
-   {
-    "code": "470118",
-    "name": "PUFFTECH파카",
-    "gender": "MEN",
-    "kind": "상의",
-    "bucket": "아우터",
-    "price": 59900,
-    "old": 89900,
-    "discount": 33.4,
-    "sizes": [
-     "S",
-     "M",
-     "L"
-    ],
-    "thumb": "thumbs/470118.jpg",
-    "img": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/470118/item/goods_01_470118_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E470118-000/00?colorDisplayCode=01&sizeDisplayCode=005",
     "o4910": null
    },
    {
@@ -8008,8 +7955,8 @@
      "3XL"
     ],
     "thumb": "thumbs/469740.jpg",
-    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469740/item/krgoods_00_469740_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E469740-000/00?colorDisplayCode=00&sizeDisplayCode=004",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469740/item/krgoods_12_469740_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E469740-000/00?colorDisplayCode=12&sizeDisplayCode=004",
     "o4910": null
    },
    {
@@ -8031,8 +7978,8 @@
      "3XL"
     ],
     "thumb": "thumbs/469742.jpg",
-    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469742/item/krgoods_02_469742_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E469742-000/00?colorDisplayCode=02&sizeDisplayCode=004",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469742/item/krgoods_00_469742_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E469742-000/00?colorDisplayCode=00&sizeDisplayCode=004",
     "o4910": null
    },
    {
@@ -8077,8 +8024,8 @@
      "4XL"
     ],
     "thumb": "thumbs/450536.jpg",
-    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/450536/item/krgoods_03_450536_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E450536-000/00?colorDisplayCode=03&sizeDisplayCode=005",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/450536/item/krgoods_69_450536_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E450536-000/00?colorDisplayCode=69&sizeDisplayCode=005",
     "o4910": null
    },
    {
