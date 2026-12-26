@@ -932,6 +932,60 @@ def slim_special(p: Dict[str, Any], extra: Optional[Dict[str, Any]] = None) -> D
 # ---------------------------------------------------------------------------
 # 메인
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# 특이사항 '추가됨' 시각 (specials_updated_at)
+# ---------------------------------------------------------------------------
+SPECIAL_ADDED_CATS = ("new", "drops", "ups", "rises", "coupons")
+
+
+def specials_added_keys(specials: Optional[Dict[str, Any]]) -> set:
+    """'추가' 성격의 특이사항(신규·인하·인상·쿠폰) 항목 식별 키 집합. 품절(gone)은 제외."""
+    keys = set()
+    if not isinstance(specials, dict):
+        return keys
+    for cat in SPECIAL_ADDED_CATS:
+        items = specials.get(cat)
+        if not isinstance(items, list):
+            continue
+        for it in items:
+            if not isinstance(it, dict):
+                continue
+            ident = None
+            for f in ("code", "id", "asin", "no", "goodsNo", "name"):
+                if it.get(f) not in (None, ""):
+                    ident = str(it.get(f))
+                    break
+            if ident is not None:
+                keys.add(f"{cat}:{ident}")
+    return keys
+
+
+def specials_updated_at_for(
+    specials: Dict[str, Any],
+    old_data: Optional[Dict[str, Any]],
+    prev_label_now: str,
+    now: datetime,
+) -> str:
+    """특이사항 상단 '추가됨' 한 줄에 쓸 시각 (KST 'YYYY-MM-DD HH:MM KST').
+
+    - 직전 data.json과 같은 전일 스냅샷 주기(prev_label 동일)에서 추가 특이사항 키가
+      새로 생기지 않았으면 직전 specials_updated_at을 유지한다.
+    - 새 항목(신규·추가 인하·인상·쿠폰)이 하나라도 새로 생기면 지금 수집 시각으로 갱신한다.
+    - 추가 특이사항이 없으면 빈 문자열(화면에서 줄을 그리지 않음).
+    """
+    cur = specials_added_keys(specials)
+    if not cur:
+        return ""
+    old = old_data if isinstance(old_data, dict) else {}
+    same_cycle = str(old.get("prev_label") or "") == str(prev_label_now or "")
+    old_keys = specials_added_keys(old.get("specials")) if same_cycle else set()
+    prev_stamp = str(old.get("specials_updated_at") or "").strip() if same_cycle else ""
+    stamp = now.astimezone(KST).strftime("%Y-%m-%d %H:%M KST")
+    if cur - old_keys:
+        return stamp
+    return prev_stamp or stamp
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="유니클로 가격인하 PWA 데이터 수집")
     ap.add_argument("--finalize-day", action="store_true",
@@ -951,6 +1005,15 @@ def main(argv: Optional[List[str]] = None) -> int:
             log(f"prev_day_snapshot.json 읽기 실패: {e}", file=sys.stderr)
     prev_products = snapshot_map(prev_snap)
     p_label = prev_label(prev_snap)
+
+    # 직전 data.json — specials_updated_at(특이사항 추가 시각) 유지·비교용
+    data_path = OUT_DIR / "data.json"
+    old_data: Optional[Dict[str, Any]] = None
+    if data_path.exists():
+        try:
+            old_data = json.loads(data_path.read_text(encoding="utf-8"))
+        except Exception as e:  # noqa: BLE001
+            log(f"data.json 읽기 실패: {e}", file=sys.stderr)
 
     price_ref: Dict[str, int] = {}
     ref_path = OUT_DIR / "price_ref.json"
@@ -1094,6 +1157,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         "count": len(clean_products),
         "counts": counts,
         "products": clean_products,
+        "specials_updated_at": specials_updated_at_for(
+            {"new": sp_new, "drops": sp_drops, "gone": sp_gone}, old_data, p_label, now),
         "specials": {"new": sp_new, "drops": sp_drops, "gone": sp_gone},
     }
     (OUT_DIR / "data.json").write_text(
