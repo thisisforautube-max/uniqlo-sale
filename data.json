@@ -1,15 +1,15 @@
 {
- "generated_at": "2026-12-26 03:38 KST",
- "generated_at_iso": "2026-12-26T03:38:38+09:00",
+ "generated_at": "2026-12-26 12:19 KST",
+ "generated_at_iso": "2026-12-26T12:19:27+09:00",
  "prev_label": "12/25 15:56 최종",
- "count": 256,
+ "count": 263,
  "counts": {
-  "total": 256,
+  "total": 263,
   "men": 66,
-  "unisex": 72,
-  "women": 118,
+  "unisex": 74,
+  "women": 123,
   "with4910": 57,
-  "discount_known": 112
+  "discount_known": 111
  },
  "products": [
   {
@@ -25,7 +25,9 @@
     "S",
     "M",
     "L",
-    "XL"
+    "XL",
+    "3XL",
+    "4XL"
    ],
    "old": 39900,
    "price": 19900,
@@ -83,7 +85,6 @@
     "S",
     "M",
     "L",
-    "XL",
     "3XL",
     "4XL"
    ],
@@ -470,7 +471,6 @@
     "XS",
     "S",
     "L",
-    "XXL",
     "3XL",
     "4XL"
    ],
@@ -586,8 +586,7 @@
     "M",
     "L",
     "XL",
-    "3XL",
-    "4XL"
+    "3XL"
    ],
    "old": 29900,
    "price": 19900,
@@ -596,6 +595,38 @@
    "url": "https://www.uniqlo.com/kr/ko/products/E450179-000/01?colorDisplayCode=38&sizeDisplayCode=005",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/450179/item/krgoods_28_450179_3x4.jpg",
    "thumb": "thumbs/450179.jpg",
+   "flags": [
+    "2026/12/15부터 가격인하",
+    "옵션할인"
+   ],
+   "cut_date": "2026-12-15",
+   "o4910": null
+  },
+  {
+   "code": "465193",
+   "pid": "E465193-000",
+   "name": "AIRism코튼크루넥T(긴팔)",
+   "gender": "UNISEX",
+   "kind": "상의",
+   "bucket": "셔츠·티",
+   "category": "티셔츠 (긴팔 & 반팔)",
+   "size": "L",
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XXL",
+    "3XL",
+    "4XL"
+   ],
+   "old": 29900,
+   "price": 19900,
+   "discount": 33.4,
+   "saving": 10000,
+   "url": "https://www.uniqlo.com/kr/ko/products/E465193-000/01?colorDisplayCode=16&sizeDisplayCode=005",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/465193/item/krgoods_16_465193_3x4.jpg",
+   "thumb": "thumbs/465193.jpg",
    "flags": [
     "2026/12/15부터 가격인하",
     "옵션할인"
@@ -901,7 +932,6 @@
    "category": "셔츠 & 블라우스",
    "size": "L",
    "sizes": [
-    "S",
     "L",
     "XL",
     "XXL",
@@ -1233,8 +1263,7 @@
    "sizes": [
     "S",
     "M",
-    "L",
-    "XL"
+    "L"
    ],
    "old": 39900,
    "price": 29900,
@@ -1300,7 +1329,8 @@
     "35",
     "36",
     "38",
-    "40"
+    "40",
+    "42"
    ],
    "old": 39900,
    "price": 29900,
@@ -1332,6 +1362,7 @@
     "85",
     "88",
     "91",
+    "95",
     "105"
    ],
    "old": 39900,
@@ -1589,37 +1620,6 @@
    }
   },
   {
-   "code": "486578",
-   "pid": "E486578-000",
-   "name": "옥스포드셔츠(스트라이프)",
-   "gender": "UNISEX",
-   "kind": "상의",
-   "bucket": "셔츠·티",
-   "category": "캐주얼셔츠",
-   "size": "L",
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "3XL",
-    "4XL"
-   ],
-   "old": 39900,
-   "price": 29900,
-   "discount": 25.1,
-   "saving": 10000,
-   "url": "https://www.uniqlo.com/kr/ko/products/E486578-000/01?colorDisplayCode=11&sizeDisplayCode=005",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486578/item/krgoods_11_486578_3x4.jpg",
-   "thumb": "thumbs/486578.jpg",
-   "flags": [
-    "2026/12/15부터 가격인하",
-    "옵션할인"
-   ],
-   "cut_date": "2026-12-15",
-   "o4910": null
-  },
-  {
    "code": "486590",
    "pid": "E486590-000",
    "name": "브로드클로스셔츠(레귤러칼라)스트라이프B",
@@ -1744,43 +1744,6 @@
    "o4910": null
   },
   {
-   "code": "486597",
-   "pid": "E486597-000",
-   "name": "플란넬셔츠(옴브레체크)B",
-   "gender": "UNISEX",
-   "kind": "상의",
-   "bucket": "셔츠·티",
-   "category": "캐주얼셔츠",
-   "size": "L",
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XL",
-    "XXL",
-    "3XL",
-    "4XL"
-   ],
-   "old": 39900,
-   "price": 29900,
-   "discount": 25.1,
-   "saving": 10000,
-   "url": "https://www.uniqlo.com/kr/ko/products/E486597-000/00?colorDisplayCode=66&sizeDisplayCode=005",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486597/item/krgoods_66_486597_3x4.jpg",
-   "thumb": "thumbs/486597.jpg",
-   "flags": [
-    "2026/12/22부터 가격인하"
-   ],
-   "cut_date": "2026-12-22",
-   "o4910": {
-    "price": 25550,
-    "raw": 30780,
-    "url": "https://www.4910.kr/goods/78311647",
-    "market": "woolaa7",
-    "lead": 1
-   }
-  },
-  {
    "code": "486755",
    "pid": "E486755-000",
    "name": "캐시미어니트비니",
@@ -1872,7 +1835,8 @@
    "sizes": [
     "S",
     "L",
-    "XL"
+    "XL",
+    "3XL"
    ],
    "old": 39900,
    "price": 29900,
@@ -1898,6 +1862,7 @@
    "size": "L",
    "sizes": [
     "S",
+    "M",
     "L",
     "XL",
     "XXL",
@@ -1933,7 +1898,9 @@
    "category": "니트",
    "size": "L",
    "sizes": [
-    "L"
+    "L",
+    "XXL",
+    "4XL"
    ],
    "old": 39900,
    "price": 29900,
@@ -2137,7 +2104,8 @@
     "M",
     "L",
     "XL",
-    "XXL"
+    "XXL",
+    "4XL"
    ],
    "old": 79900,
    "price": 59900,
@@ -2288,6 +2256,7 @@
    "category": "파카 & 블루종",
    "size": "L",
    "sizes": [
+    "S",
     "M",
     "L",
     "XL",
@@ -2622,7 +2591,7 @@
    "price": 39900,
    "discount": 20.0,
    "saving": 10000,
-   "url": "https://www.uniqlo.com/kr/ko/products/E486087-000/00?colorDisplayCode=31&sizeDisplayCode=005",
+   "url": "https://www.uniqlo.com/kr/ko/products/E486087-000/00?colorDisplayCode=09&sizeDisplayCode=005",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486087/item/krgoods_31_486087_3x4.jpg",
    "thumb": "thumbs/486087.jpg",
    "flags": [
@@ -2792,6 +2761,7 @@
    "category": "파카 & 블루종",
    "size": "L",
    "sizes": [
+    "S",
     "L",
     "XL",
     "XXL"
@@ -2949,6 +2919,7 @@
    "sizes": [
     "XS",
     "S",
+    "M",
     "L",
     "XXL",
     "3XL",
@@ -3185,6 +3156,7 @@
     "M",
     "L",
     "XL",
+    "XXL",
     "3XL",
     "4XL"
    ],
@@ -3261,6 +3233,7 @@
     "85",
     "88",
     "91",
+    "100",
     "105"
    ],
    "old": 59900,
@@ -3556,7 +3529,6 @@
    "category": "양말",
    "size": "28cm",
    "sizes": [
-    "26cm",
     "28cm"
    ],
    "old": null,
@@ -4341,15 +4313,16 @@
    "kind": "상의",
    "bucket": "셔츠·티",
    "category": "티셔츠 (긴팔 & 반팔)",
-   "size": "XS",
+   "size": "S",
    "sizes": [
-    "XS"
+    "XS",
+    "S"
    ],
    "old": null,
    "price": 9900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E489372-000/00?colorDisplayCode=69&sizeDisplayCode=002",
+   "url": "https://www.uniqlo.com/kr/ko/products/E489372-000/00?colorDisplayCode=69&sizeDisplayCode=003",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/489372/item/krgoods_69_489372_3x4.jpg",
    "thumb": "thumbs/489372.jpg",
    "flags": [
@@ -4438,6 +4411,31 @@
     "2026/12/22부터 가격인하"
    ],
    "cut_date": "2026-12-22",
+   "o4910": null
+  },
+  {
+   "code": "484928",
+   "pid": "E484928-000",
+   "name": "옥스포드박시셔츠",
+   "gender": "WOMEN",
+   "kind": "상의",
+   "bucket": "셔츠·티",
+   "category": "셔츠 & 블라우스",
+   "size": "S",
+   "sizes": [
+    "S"
+   ],
+   "old": null,
+   "price": 12900,
+   "discount": null,
+   "saving": null,
+   "url": "https://www.uniqlo.com/kr/ko/products/E484928-000/00?colorDisplayCode=63&sizeDisplayCode=003",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/484928/item/krgoods_63_484928_3x4.jpg",
+   "thumb": "thumbs/484928.jpg",
+   "flags": [
+    "2026/12/15부터 가격인하"
+   ],
+   "cut_date": "2026-12-15",
    "o4910": null
   },
   {
@@ -4684,15 +4682,16 @@
    "kind": "하의",
    "bucket": "하의",
    "category": "스웨트 팬츠",
-   "size": "3XL",
+   "size": "XXL",
    "sizes": [
+    "XXL",
     "3XL"
    ],
    "old": null,
    "price": 19900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E479620-000/00?colorDisplayCode=03&sizeDisplayCode=008",
+   "url": "https://www.uniqlo.com/kr/ko/products/E479620-000/00?colorDisplayCode=03&sizeDisplayCode=007",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/479620/item/krgoods_03_479620_3x4.jpg",
    "thumb": "thumbs/479620.jpg",
    "flags": [
@@ -4848,6 +4847,33 @@
     "2026/09/08부터 가격인하"
    ],
    "cut_date": "2026-09-08",
+   "o4910": null
+  },
+  {
+   "code": "482883",
+   "pid": "E482883-000",
+   "name": "와이드카고팬츠",
+   "gender": "UNISEX",
+   "kind": "하의",
+   "bucket": "하의",
+   "category": "Uniqlo U",
+   "size": "M",
+   "sizes": [
+    "M",
+    "XL",
+    "XXL"
+   ],
+   "old": null,
+   "price": 19900,
+   "discount": null,
+   "saving": null,
+   "url": "https://www.uniqlo.com/kr/ko/products/E482883-000/00?colorDisplayCode=35&sizeDisplayCode=004",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/482883/item/krgoods_09_482883_3x4.jpg",
+   "thumb": "thumbs/482883.jpg",
+   "flags": [
+    "2026/11/24부터 가격인하"
+   ],
+   "cut_date": "2026-11-24",
    "o4910": null
   },
   {
@@ -5034,17 +5060,20 @@
    "kind": "상의",
    "bucket": "셔츠·티",
    "category": "티셔츠 (긴팔 & 반팔)",
-   "size": "S",
+   "size": "XXL",
    "sizes": [
     "XS",
-    "S"
+    "S",
+    "M",
+    "XL",
+    "XXL"
    ],
    "old": null,
    "price": 19900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E487595-000/00?colorDisplayCode=66&sizeDisplayCode=003",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487595/item/krgoods_10_487595_3x4.jpg",
+   "url": "https://www.uniqlo.com/kr/ko/products/E487595-000/00?colorDisplayCode=30&sizeDisplayCode=007",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487595/item/krgoods_30_487595_3x4.jpg",
    "thumb": "thumbs/487595.jpg",
    "flags": [
     "2026/12/22부터 가격인하"
@@ -5196,15 +5225,16 @@
    "kind": "하의",
    "bucket": "하의",
    "category": "UNIQLO and JW ANDERSON",
-   "size": "S",
+   "size": "M",
    "sizes": [
-    "S"
+    "S",
+    "M"
    ],
    "old": null,
    "price": 19900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E488083-000/00?colorDisplayCode=09&sizeDisplayCode=003",
+   "url": "https://www.uniqlo.com/kr/ko/products/E488083-000/00?colorDisplayCode=09&sizeDisplayCode=004",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488083/item/krgoods_09_488083_3x4.jpg",
    "thumb": "thumbs/488083.jpg",
    "flags": [
@@ -5265,6 +5295,31 @@
    "o4910": null
   },
   {
+   "code": "488230",
+   "pid": "E488230-000",
+   "name": "SUPIMA COTTON T(긴팔)",
+   "gender": "WOMEN",
+   "kind": "상의",
+   "bucket": "셔츠·티",
+   "category": "티셔츠 (긴팔 & 반팔)",
+   "size": "L",
+   "sizes": [
+    "L"
+   ],
+   "old": null,
+   "price": 19900,
+   "discount": null,
+   "saving": null,
+   "url": "https://www.uniqlo.com/kr/ko/products/E488230-000/00?colorDisplayCode=04&sizeDisplayCode=005",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488230/item/krgoods_04_488230_3x4.jpg",
+   "thumb": "thumbs/488230.jpg",
+   "flags": [
+    "2026/11/17부터 가격인하"
+   ],
+   "cut_date": "2026-11-17",
+   "o4910": null
+  },
+  {
    "code": "488817",
    "pid": "E488817-000",
    "name": "히트텍미튼(패디드)",
@@ -5291,6 +5346,31 @@
    "o4910": null
   },
   {
+   "code": "488882",
+   "pid": "E488882-000",
+   "name": "볼륨팬츠",
+   "gender": "WOMEN",
+   "kind": "하의",
+   "bucket": "하의",
+   "category": "와이드 팬츠",
+   "size": "L",
+   "sizes": [
+    "L"
+   ],
+   "old": null,
+   "price": 19900,
+   "discount": null,
+   "saving": null,
+   "url": "https://www.uniqlo.com/kr/ko/products/E488882-000/00?colorDisplayCode=09&sizeDisplayCode=005",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488882/item/krgoods_09_488882_3x4.jpg",
+   "thumb": "thumbs/488882.jpg",
+   "flags": [
+    "2026/12/15부터 가격인하"
+   ],
+   "cut_date": "2026-12-15",
+   "o4910": null
+  },
+  {
    "code": "489045",
    "pid": "E489045-000",
    "name": "코튼와이어리스브라(트라이앵글)",
@@ -5298,16 +5378,17 @@
    "kind": "상의",
    "bucket": "이너웨어",
    "category": "와이어리스 브라",
-   "size": "XS",
+   "size": "M",
    "sizes": [
     "XS",
+    "M",
     "XXL"
    ],
    "old": null,
    "price": 19900,
    "discount": null,
    "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E489045-000/00?colorDisplayCode=00&sizeDisplayCode=002",
+   "url": "https://www.uniqlo.com/kr/ko/products/E489045-000/00?colorDisplayCode=00&sizeDisplayCode=004",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/489045/item/krgoods_00_489045_3x4.jpg",
    "thumb": "thumbs/489045.jpg",
    "flags": [
@@ -5701,6 +5782,7 @@
     "XS",
     "S",
     "M",
+    "L",
     "XXL",
     "3XL"
    ],
@@ -5736,7 +5818,8 @@
     "XS",
     "S",
     "M",
-    "L"
+    "L",
+    "XL"
    ],
    "old": null,
    "price": 29900,
@@ -5848,6 +5931,31 @@
     "market": "모에모에",
     "lead": 0
    }
+  },
+  {
+   "code": "486769",
+   "pid": "E486769-000",
+   "name": "레이스업슈즈",
+   "gender": "UNISEX",
+   "kind": "잡화",
+   "bucket": "잡화",
+   "category": "신발",
+   "size": "27.5",
+   "sizes": [
+    "27.5"
+   ],
+   "old": null,
+   "price": 29900,
+   "discount": null,
+   "saving": null,
+   "url": "https://www.uniqlo.com/kr/ko/products/E486769-000/00?colorDisplayCode=09&sizeDisplayCode=275",
+   "img": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/486769/item/goods_09_486769_3x4.jpg",
+   "thumb": "thumbs/486769.jpg",
+   "flags": [
+    "2026/11/10부터 가격인하"
+   ],
+   "cut_date": "2026-11-10",
+   "o4910": null
   },
   {
    "code": "486982",
@@ -5976,6 +6084,7 @@
     "XS",
     "S",
     "M",
+    "L",
     "XXL",
     "3XL"
    ],
@@ -6017,6 +6126,63 @@
     "2026/12/15부터 가격인하"
    ],
    "cut_date": "2026-12-15",
+   "o4910": null
+  },
+  {
+   "code": "488168",
+   "pid": "E488168-000",
+   "name": "립와이드이지팬츠(플라워)",
+   "gender": "WOMEN",
+   "kind": "하의",
+   "bucket": "하의",
+   "category": "라운지 팬츠",
+   "size": "XL",
+   "sizes": [
+    "M",
+    "XL"
+   ],
+   "old": null,
+   "price": 29900,
+   "discount": null,
+   "saving": null,
+   "url": "https://www.uniqlo.com/kr/ko/products/E488168-000/00?colorDisplayCode=01&sizeDisplayCode=006",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488168/item/krgoods_01_488168_3x4.jpg",
+   "thumb": "thumbs/488168.jpg",
+   "flags": [
+    "2026/12/15부터 가격인하"
+   ],
+   "cut_date": "2026-12-15",
+   "o4910": {
+    "price": 18060,
+    "raw": 21750,
+    "url": "https://www.4910.kr/goods/78311693",
+    "market": "woolaa7",
+    "lead": 0
+   }
+  },
+  {
+   "code": "488200",
+   "pid": "E488200-000",
+   "name": "코듀로이쇼트재킷",
+   "gender": "WOMEN",
+   "kind": "상의",
+   "bucket": "아우터",
+   "category": "파카 & 블루종",
+   "size": "L",
+   "sizes": [
+    "L"
+   ],
+   "old": null,
+   "price": 29900,
+   "discount": null,
+   "saving": null,
+   "url": "https://www.uniqlo.com/kr/ko/products/E488200-000/00?colorDisplayCode=67&sizeDisplayCode=005",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488200/item/krgoods_67_488200_3x4.jpg",
+   "thumb": "thumbs/488200.jpg",
+   "flags": [
+    "2026/11/24부터 가격인하"
+   ],
+   "cut_date": "2026-11-24",
    "o4910": null
   },
   {
@@ -6062,7 +6228,6 @@
    "sizes": [
     "S",
     "M",
-    "XXL",
     "3XL"
    ],
    "old": null,
@@ -6192,7 +6357,8 @@
     "XS",
     "S",
     "M",
-    "XXL"
+    "XXL",
+    "3XL"
    ],
    "old": null,
    "price": 29900,
@@ -6205,6 +6371,31 @@
     "2026/12/15부터 가격인하"
    ],
    "cut_date": "2026-12-15",
+   "o4910": null
+  },
+  {
+   "code": "491779",
+   "pid": "E491779-000",
+   "name": "웜보아스웨트팬츠",
+   "gender": "WOMEN",
+   "kind": "하의",
+   "bucket": "하의",
+   "category": "스웨트 팬츠",
+   "size": "M",
+   "sizes": [
+    "M"
+   ],
+   "old": null,
+   "price": 29900,
+   "discount": null,
+   "saving": null,
+   "url": "https://www.uniqlo.com/kr/ko/products/E491779-000/00?colorDisplayCode=09&sizeDisplayCode=004",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491779/item/krgoods_09_491779_3x4.jpg",
+   "thumb": "thumbs/491779.jpg",
+   "flags": [
+    "2026/11/24부터 가격인하"
+   ],
+   "cut_date": "2026-11-24",
    "o4910": null
   },
   {
@@ -6280,7 +6471,8 @@
    "sizes": [
     "S",
     "M",
-    "L"
+    "L",
+    "XL"
    ],
    "old": null,
    "price": 29900,
@@ -6603,7 +6795,7 @@
    "size": "XS",
    "sizes": [
     "XS",
-    "S",
+    "XL",
     "XXL",
     "3XL"
    ],
@@ -6706,7 +6898,8 @@
    "sizes": [
     "XS",
     "S",
-    "M"
+    "M",
+    "L"
    ],
    "old": null,
    "price": 39900,
@@ -6734,7 +6927,9 @@
     "XS",
     "S",
     "M",
-    "L"
+    "L",
+    "XL",
+    "XXL"
    ],
    "old": null,
    "price": 39900,
@@ -6759,6 +6954,7 @@
    "category": "후리스",
    "size": "M",
    "sizes": [
+    "S",
     "M",
     "L",
     "XL",
@@ -6787,8 +6983,10 @@
    "category": "후리스",
    "size": "L",
    "sizes": [
+    "XS",
     "L",
-    "XL"
+    "XL",
+    "3XL"
    ],
    "old": null,
    "price": 39900,
@@ -7251,37 +7449,6 @@
    "o4910": null
   },
   {
-   "code": "479751",
-   "pid": "E479751-000",
-   "name": "PUFFTECH재킷",
-   "gender": "WOMEN",
-   "kind": "상의",
-   "bucket": "아우터",
-   "category": "경량 패딩 (PUFFTECH)",
-   "size": "M",
-   "sizes": [
-    "M"
-   ],
-   "old": null,
-   "price": 59900,
-   "discount": null,
-   "saving": null,
-   "url": "https://www.uniqlo.com/kr/ko/products/E479751-000/00?colorDisplayCode=01&sizeDisplayCode=004",
-   "img": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/479751/item/goods_01_479751_3x4.jpg",
-   "thumb": "thumbs/479751.jpg",
-   "flags": [
-    "2026/12/15부터 가격인하"
-   ],
-   "cut_date": "2026-12-15",
-   "o4910": {
-    "price": 44880,
-    "raw": 56100,
-    "url": "https://www.4910.kr/goods/54808108",
-    "market": "모에모에",
-    "lead": 0
-   }
-  },
-  {
    "code": "487348",
    "pid": "E487348-000",
    "name": "PUFFTECH베스트",
@@ -7469,6 +7636,37 @@
    ],
    "cut_date": "2026-12-15",
    "o4910": null
+  },
+  {
+   "code": "486818",
+   "pid": "E486818-000",
+   "name": "울블렌드쇼트코트",
+   "gender": "UNISEX",
+   "kind": "상의",
+   "bucket": "아우터",
+   "category": "재킷 & 블레이저",
+   "size": "L",
+   "sizes": [
+    "L"
+   ],
+   "old": null,
+   "price": 79900,
+   "discount": null,
+   "saving": null,
+   "url": "https://www.uniqlo.com/kr/ko/products/E486818-000/00?colorDisplayCode=07&sizeDisplayCode=005",
+   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486818/item/krgoods_07_486818_3x4.jpg",
+   "thumb": "thumbs/486818.jpg",
+   "flags": [
+    "2026/10/27부터 가격인하"
+   ],
+   "cut_date": "2026-10-27",
+   "o4910": {
+    "price": 68960,
+    "raw": 86200,
+    "url": "https://www.4910.kr/goods/78496871",
+    "market": "일본쵸루상",
+    "lead": 0
+   }
   },
   {
    "code": "487423",
@@ -7752,11 +7950,11 @@
    ],
    "cut_date": "2026-12-15",
    "o4910": {
-    "price": 99280,
-    "raw": 124100,
-    "url": "https://www.4910.kr/goods/76057738",
-    "market": "LUXURYJP",
-    "lead": 4
+    "price": 114240,
+    "raw": 142800,
+    "url": "https://www.4910.kr/goods/76373629",
+    "market": "모에모에",
+    "lead": 1
    }
   }
  ],
@@ -7785,25 +7983,157 @@
     "o4910": null
    },
    {
-    "code": "479751",
-    "name": "PUFFTECH재킷",
+    "code": "465193",
+    "name": "AIRism코튼크루넥T(긴팔)",
+    "gender": "UNISEX",
+    "kind": "상의",
+    "bucket": "셔츠·티",
+    "price": 19900,
+    "old": 29900,
+    "discount": 33.4,
+    "sizes": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XXL",
+     "3XL",
+     "4XL"
+    ],
+    "thumb": "thumbs/465193.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/465193/item/krgoods_16_465193_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E465193-000/01?colorDisplayCode=16&sizeDisplayCode=005",
+    "o4910": null
+   },
+   {
+    "code": "484928",
+    "name": "옥스포드박시셔츠",
     "gender": "WOMEN",
     "kind": "상의",
-    "bucket": "아우터",
-    "price": 59900,
+    "bucket": "셔츠·티",
+    "price": 12900,
     "old": null,
     "discount": null,
     "sizes": [
-     "M"
+     "S"
     ],
-    "thumb": "thumbs/479751.jpg",
-    "img": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/479751/item/goods_01_479751_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E479751-000/00?colorDisplayCode=01&sizeDisplayCode=004",
+    "thumb": "thumbs/484928.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/484928/item/krgoods_63_484928_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E484928-000/00?colorDisplayCode=63&sizeDisplayCode=003",
+    "o4910": null
+   },
+   {
+    "code": "488230",
+    "name": "SUPIMA COTTON T(긴팔)",
+    "gender": "WOMEN",
+    "kind": "상의",
+    "bucket": "셔츠·티",
+    "price": 19900,
+    "old": null,
+    "discount": null,
+    "sizes": [
+     "L"
+    ],
+    "thumb": "thumbs/488230.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488230/item/krgoods_04_488230_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E488230-000/00?colorDisplayCode=04&sizeDisplayCode=005",
+    "o4910": null
+   },
+   {
+    "code": "488882",
+    "name": "볼륨팬츠",
+    "gender": "WOMEN",
+    "kind": "하의",
+    "bucket": "하의",
+    "price": 19900,
+    "old": null,
+    "discount": null,
+    "sizes": [
+     "L"
+    ],
+    "thumb": "thumbs/488882.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488882/item/krgoods_09_488882_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E488882-000/00?colorDisplayCode=09&sizeDisplayCode=005",
+    "o4910": null
+   },
+   {
+    "code": "486769",
+    "name": "레이스업슈즈",
+    "gender": "UNISEX",
+    "kind": "잡화",
+    "bucket": "잡화",
+    "price": 29900,
+    "old": null,
+    "discount": null,
+    "sizes": [
+     "27.5"
+    ],
+    "thumb": "thumbs/486769.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/486769/item/goods_09_486769_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E486769-000/00?colorDisplayCode=09&sizeDisplayCode=275",
+    "o4910": null
+   },
+   {
+    "code": "488168",
+    "name": "립와이드이지팬츠(플라워)",
+    "gender": "WOMEN",
+    "kind": "하의",
+    "bucket": "하의",
+    "price": 29900,
+    "old": null,
+    "discount": null,
+    "sizes": [
+     "M",
+     "XL"
+    ],
+    "thumb": "thumbs/488168.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488168/item/krgoods_01_488168_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E488168-000/00?colorDisplayCode=01&sizeDisplayCode=006",
     "o4910": {
-     "price": 44880,
-     "raw": 56100,
-     "url": "https://www.4910.kr/goods/54808108",
-     "market": "모에모에",
+     "price": 18060,
+     "raw": 21750,
+     "url": "https://www.4910.kr/goods/78311693",
+     "market": "woolaa7",
+     "lead": 0
+    }
+   },
+   {
+    "code": "488200",
+    "name": "코듀로이쇼트재킷",
+    "gender": "WOMEN",
+    "kind": "상의",
+    "bucket": "아우터",
+    "price": 29900,
+    "old": null,
+    "discount": null,
+    "sizes": [
+     "L"
+    ],
+    "thumb": "thumbs/488200.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488200/item/krgoods_67_488200_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E488200-000/00?colorDisplayCode=67&sizeDisplayCode=005",
+    "o4910": null
+   },
+   {
+    "code": "486818",
+    "name": "울블렌드쇼트코트",
+    "gender": "UNISEX",
+    "kind": "상의",
+    "bucket": "아우터",
+    "price": 79900,
+    "old": null,
+    "discount": null,
+    "sizes": [
+     "L"
+    ],
+    "thumb": "thumbs/486818.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486818/item/krgoods_07_486818_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E486818-000/00?colorDisplayCode=07&sizeDisplayCode=005",
+    "o4910": {
+     "price": 68960,
+     "raw": 86200,
+     "url": "https://www.4910.kr/goods/78496871",
+     "market": "일본쵸루상",
      "lead": 0
     }
    }
@@ -7903,6 +8233,38 @@
     ]
    },
    {
+    "code": "486578",
+    "name": "옥스포드셔츠(스트라이프)",
+    "gender": "UNISEX",
+    "kind": "상의",
+    "bucket": "셔츠·티",
+    "price": 29900,
+    "old": 39900,
+    "discount": 25.1,
+    "sizes": [
+     "S",
+     "M",
+     "L",
+     "XL",
+     "3XL",
+     "4XL"
+    ],
+    "thumb": "thumbs/486578.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486578/item/krgoods_11_486578_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E486578-000/01?colorDisplayCode=11&sizeDisplayCode=005",
+    "reason": "size_out",
+    "prev_price": 29900,
+    "current_price": 29900,
+    "in_stock": true,
+    "current_sizes": [
+     "S",
+     "M",
+     "XL",
+     "3XL",
+     "4XL"
+    ]
+   },
+   {
     "code": "488462",
     "name": "와이드스트레이트진",
     "gender": "WOMEN",
@@ -7921,48 +8283,6 @@
     "reason": "sold_out",
     "prev_price": 19900,
     "current_price": 19900,
-    "in_stock": false,
-    "current_sizes": []
-   },
-   {
-    "code": "482883",
-    "name": "와이드카고팬츠",
-    "gender": "UNISEX",
-    "kind": "하의",
-    "bucket": "하의",
-    "price": 19900,
-    "old": null,
-    "discount": null,
-    "sizes": [
-     "L"
-    ],
-    "thumb": "thumbs/482883.jpg",
-    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/482883/item/krgoods_09_482883_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E482883-000/00?colorDisplayCode=09&sizeDisplayCode=005",
-    "reason": "sold_out",
-    "prev_price": 19900,
-    "current_price": 19900,
-    "in_stock": false,
-    "current_sizes": []
-   },
-   {
-    "code": "491779",
-    "name": "웜보아스웨트팬츠",
-    "gender": "WOMEN",
-    "kind": "하의",
-    "bucket": "하의",
-    "price": 29900,
-    "old": null,
-    "discount": null,
-    "sizes": [
-     "M"
-    ],
-    "thumb": "thumbs/491779.jpg",
-    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491779/item/krgoods_39_491779_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E491779-000/00?colorDisplayCode=39&sizeDisplayCode=004",
-    "reason": "sold_out",
-    "prev_price": 29900,
-    "current_price": 29900,
     "in_stock": false,
     "current_sizes": []
    },
@@ -8028,6 +8348,40 @@
     "current_price": 39900,
     "in_stock": false,
     "current_sizes": []
+   },
+   {
+    "code": "486597",
+    "name": "플란넬셔츠(옴브레체크)B",
+    "gender": "UNISEX",
+    "kind": "상의",
+    "bucket": "셔츠·티",
+    "price": 29900,
+    "old": 39900,
+    "discount": 25.1,
+    "sizes": [
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL",
+     "3XL",
+     "4XL"
+    ],
+    "thumb": "thumbs/486597.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486597/item/krgoods_66_486597_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E486597-000/00?colorDisplayCode=66&sizeDisplayCode=005",
+    "reason": "size_out",
+    "prev_price": 29900,
+    "current_price": 29900,
+    "in_stock": true,
+    "current_sizes": [
+     "S",
+     "M",
+     "XL",
+     "XXL",
+     "3XL",
+     "4XL"
+    ]
    },
    {
     "code": "488571",
