@@ -331,9 +331,9 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     <div class="sort-row">
       <div class="select-wrap sort">
         <select id="sortSelect" aria-label="정렬 기준">
-          <option value="disc">할인율 높은순</option>
           <option value="cut_new">할인 시작 최근순</option>
           <option value="cut_old">할인 시작 오래된순</option>
+          <option value="disc">할인율 높은순</option>
           <option value="low">가격 낮은순</option>
           <option value="high">가격 높은순</option>
         </select>
@@ -358,16 +358,16 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
 (function () {
   'use strict';
 
-  var SORT_KEY = 'uniqlo_sort';
-  var SORT_ORDER = ['disc', 'cut_new', 'cut_old', 'low', 'high'];
+  var SORT_KEY = 'uniqlo_sort_v2';
+  var SORT_ORDER = ['cut_new', 'cut_old', 'disc', 'low', 'high'];
   var SORT_LABEL = { disc: '할인율 높은순', cut_new: '할인 시작 최근순', cut_old: '할인 시작 오래된순', low: '가격 낮은순', high: '가격 높은순' };
   var BUCKET_ORDER = ['아우터', '니트', '셔츠·티', '이너웨어', '하의', '원피스', '잡화'];
 
   function loadSort() {
     try {
       var v = sessionStorage.getItem(SORT_KEY);
-      return SORT_ORDER.indexOf(v) >= 0 ? v : 'disc';
-    } catch (e) { return 'disc'; }
+      return SORT_ORDER.indexOf(v) >= 0 ? v : 'cut_new';
+    } catch (e) { return 'cut_new'; }
   }
   function saveSort() {
     try { sessionStorage.setItem(SORT_KEY, state.sort); } catch (e) {}
@@ -804,18 +804,18 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     state.gender = '';
     state.cat = '';
     state.only4910 = false;
-    state.sort = 'disc';
+    state.sort = 'cut_new';
     saveSort();
     el.gender.value = '';
     el.cat.value = '';
-    el.sort.value = 'disc';
+    el.sort.value = 'cut_new';
     if (state.data) { populateFilters(); render(); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function onSortChange() {
     var v = el.sort.value;
-    state.sort = SORT_ORDER.indexOf(v) >= 0 ? v : 'disc';
+    state.sort = SORT_ORDER.indexOf(v) >= 0 ? v : 'cut_new';
     saveSort();
     if (state.data) render();
   }
