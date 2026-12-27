@@ -3,7 +3,8 @@
 
 수집 범위
 ---------
-- 한국 유니클로 공홈 세일(가격인하·기간한정) 상품 중 **남성·공용·여성**(GU 제외)
+- 한국 유니클로 공홈 세일(가격인하·기간한정) 상품 중 **남성·공용·여성**(유니클로·GU 포함)
+- 각 상품에 `brand`("UNIQLO"/"GU")를 기록 — GU 상품은 공홈 세일 피드에 `GU...` 이름으로 함께 올라오고 상세 breadcrumbs의 subcategory가 GU
 - 남성·공용: 사이즈 **상의 L / 하의 82(32)·S·M·L 표기 하의는 M·L / 잡화 아무 사이즈** 실재고 보유 품번만
 - 여성(WOMEN): 사이즈 무관, 재고 있는 사이즈가 1개 이상인 모든 품번
 - 각 품번이 구매 가능한 전체 사이즈 목록(재고 있는 사이즈 이름, 중복 제거, 사이즈 순)을 `sizes`에 저장
@@ -11,7 +12,8 @@
 - 상품 링크는 실제 재고 있는 컬러·사이즈 코드와 가격그룹을 붙인 주소:
   https://www.uniqlo.com/kr/ko/products/E{품번}-000/{가격그룹}?colorDisplayCode={컬러}&sizeDisplayCode={사이즈}
   (남성·공용은 L/32·M·L/FREE 우선, 여성은 대표 컬러의 재고 있는 대표 사이즈 우선)
-- 4910(브랜드 2421)에서 같은 품번이 공홈 인하가보다 더 싼 경우만(17% 쿠폰가 기준) 작은 초록 링크용 o4910 표시
+- 4910(브랜드 2421)에서 같은 품번이 공홈 인하가보다 더 싼 경우만(17% 쿠폰가 기준) 작은 초록 링크용 o4910 표시 — 4910 비교는 유니클로 전용이므로 GU 상품은 건너뜀(o4910=null)
+- 인하 전 가격: 공홈 l2s의 이전 가격(`includePreviousPrice=true` → base, 현재가는 promo)이 현재가보다 비싸면 그 값을 우선 사용하고, 없으면 price_ref.json·전일 스냅샷으로 보완
 - 전일 최종 스냅샷(prev_day_snapshot.json) 대비 신규 가격인하 / 추가 인하 / 품절(내려감) 계산
 - 품절(내려감) 항목은 현재 판매가·재고를 유니클로 API로 가볍게 확인(상세 1 + l2s 1회):
   할인이 끝나 가격이 오른 경우 reason=sale_ended + prev_price/current_price,
@@ -262,15 +264,13 @@ def parse_cut_date(flags: List[str]) -> Optional[str]:
 
 
 def group_sale_candidates(items: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
-    """세일 피드 행 → 상품(productId)별 후보. 남성·공용·여성, GU 제외."""
+    """세일 피드 행 → 상품(productId)별 후보. 남성·공용·여성, 유니클로·GU 포함."""
     out: Dict[str, Dict[str, Any]] = {}
     for it in items:
         pid = it.get("productId") or ""
         name = it.get("name") or ""
         gender = it.get("genderName") or ""
         if gender not in ("MEN", "UNISEX", "WOMEN"):
-            continue
-        if name.startswith("GU"):
             continue
         pg = str(it.get("priceGroup") or "00")
         base = ((it.get("prices") or {}).get("base") or {}).get("value")
@@ -282,6 +282,7 @@ def group_sale_candidates(items: List[Dict[str, Any]]) -> Dict[str, Dict[str, An
             "pid": pid,
             "code": (re.match(r"E(\d{6})", pid) or [None, ""])[1] if re.match(r"E(\d{6})", pid) else pid,
             "name": name,
+            "brand": "GU" if name.upper().startswith("GU") else "UNIQLO",
             "gender": gender,
             "rep": rep,
             "img": img,
@@ -408,7 +409,7 @@ def fetch_group_detail(pid: str, pg: str, limiter: RateLimiter) -> Optional[Dict
 def fetch_group_l2s(pid: str, pg: str, limiter: RateLimiter) -> Optional[List[Dict[str, Any]]]:
     url = (
         f"{UQ_BASE}/products/{pid}/price-groups/{pg}/l2s"
-        f"?withPrices=true&withStocks=true&httpFailure=true"
+        f"?withPrices=true&withStocks=true&includePreviousPrice=true&httpFailure=true"
     )
     d = fetch_json(url, limiter)
     if not d or d.get("status") != "ok":
@@ -535,6 +536,9 @@ def process_product(cand: Dict[str, Any], limiter: RateLimiter, price_ref: Dict[
     colors = {str(c.get("displayCode")): (c.get("name") or "") for c in (detail0.get("colors") or [])}
     bc = detail0.get("breadcrumbs") or {}
     kind, bucket, cat_label = classify(bc, cand["name"])
+    # 브랜드: GU 상품은 상세 breadcrumbs의 subcategory.locale이 'GU' (또는 이름이 GU로 시작)
+    sub_locale = str(((bc.get("subcategory") or {}).get("locale") or "")).strip().upper()
+    brand = "GU" if (cand.get("brand") == "GU" or sub_locale == "GU") else "UNIQLO"
     is_women = cand["gender"] == "WOMEN"
     # 여성은 사이즈 무관(재고만 있으면 포함). 남성·공용은 기존 사이즈 필터 유지
     targets = None if is_women else size_priority(kind, list(sizes.values()))
@@ -570,6 +574,7 @@ def process_product(cand: Dict[str, Any], limiter: RateLimiter, price_ref: Dict[
                 offers.append({
                     "pg": pg, "l2Id": r["l2Id"], "color": r["color"], "size_code": r["size"],
                     "size_name": sname, "qty": r["qty"], "price": price,
+                    "base": r.get("base"),
                     "flags": r["flags"] or cand["flags"],
                 })
         return offers
@@ -621,19 +626,26 @@ def process_product(cand: Dict[str, Any], limiter: RateLimiter, price_ref: Dict[
         f"?colorDisplayCode={best['color']}&sizeDisplayCode={best['size_code']}"
     )
 
-    # 4) 인하 전 가격(이전 스냅샷/가격 기준표 기반)과 할인율
-    prev = prev_products.get(code)
+    # 4) 인하 전 가격과 할인율
+    #    공홈 l2s의 이전 가격(includePreviousPrice=true → base, 현재가는 promo)이 현재가보다 비싸면
+    #    그것을 '인하 전'으로 쓴다(공홈 상품 페이지에 취소선으로 보이는 가격. GU처럼 기준표에 없는 품번도 채워짐).
+    #    API가 이전 가격을 주지 않으면 기존처럼 이전 스냅샷/가격 기준표로 계산한다.
     old: Optional[int] = None
-    if prev:
-        prev_price = prev.get("price")
-        if prev_price and price < int(prev_price):
-            old = int(prev_price)                     # 추가 인하 → 직전 가격이 인하 전
-        elif prev.get("old"):
-            old = int(prev["old"])
+    api_base = best.get("base")
+    if api_base is not None and int(api_base) > price:
+        old = int(api_base)
     if old is None:
-        ref = price_ref.get(code)
-        if ref and int(ref) > price:
-            old = int(ref)
+        prev = prev_products.get(code)
+        if prev:
+            prev_price = prev.get("price")
+            if prev_price and price < int(prev_price):
+                old = int(prev_price)                     # 추가 인하 → 직전 가격이 인하 전
+            elif prev.get("old"):
+                old = int(prev["old"])
+        if old is None:
+            ref = price_ref.get(code)
+            if ref and int(ref) > price:
+                old = int(ref)
     if old is not None and old <= price:
         old = None
     discount = None
@@ -649,6 +661,7 @@ def process_product(cand: Dict[str, Any], limiter: RateLimiter, price_ref: Dict[
         "code": code,
         "pid": pid,
         "name": cand["name"],
+        "brand": brand,
         "gender": cand["gender"],
         "kind": kind,
         "bucket": bucket,
@@ -906,7 +919,8 @@ def make_snapshot(products: List[Dict[str, Any]], now: datetime, final: bool = F
         "count": len(products),
         "products": {
             p["code"]: {
-                "code": p["code"], "name": p["name"], "price": p["price"], "old": p["old"],
+                "code": p["code"], "name": p["name"], "brand": p.get("brand") or "UNIQLO",
+                "price": p["price"], "old": p["old"],
                 "discount": p["discount"], "gender": p["gender"], "kind": p["kind"],
                 "bucket": p["bucket"], "sizes": p.get("sizes") or [],
                 "thumb": p["thumb"], "img": p["img"], "url": p["url"],
@@ -918,7 +932,8 @@ def make_snapshot(products: List[Dict[str, Any]], now: datetime, final: bool = F
 
 def slim_special(p: Dict[str, Any], extra: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     out = {
-        "code": p["code"], "name": p["name"], "gender": p["gender"], "kind": p["kind"],
+        "code": p["code"], "name": p["name"], "brand": p.get("brand") or "UNIQLO",
+        "gender": p["gender"], "kind": p["kind"],
         "bucket": p["bucket"], "price": p["price"], "old": p.get("old"), "discount": p.get("discount"),
         "sizes": p.get("sizes") or [],
         "thumb": p.get("thumb"), "img": p.get("img"), "url": p.get("url"),
@@ -1032,7 +1047,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     log(f"   세일 행 {len(rows)}개")
     cands = group_sale_candidates(rows)
     n_wcand = sum(1 for c in cands.values() if c["gender"] == "WOMEN")
-    log(f"   남성·공용·여성 후보 품번 {len(cands)}개 (여성 {n_wcand}개)")
+    n_gcand = sum(1 for c in cands.values() if c.get("brand") == "GU")
+    log(f"   남성·공용·여성 후보 품번 {len(cands)}개 (여성 {n_wcand}개 · GU {n_gcand}개)")
     if not cands:
         log("세일 후보가 없어 종료합니다.", file=sys.stderr)
         return 1
@@ -1064,6 +1080,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         log("3) 4910 같은 품번 최저 쿠폰가 비교")
         k = K4910()
         for i, p in enumerate(products, 1):
+            # 4910 브랜드 2421 비교는 유니클로 전용 — GU 상품은 같은 품번이 잘못 매칭되지 않게 건너뜀
+            if p.get("brand") == "GU":
+                p["o4910"] = None
+                continue
             try:
                 p["o4910"] = k.cheapest(p["code"], p["price"])
             except Exception as e:  # noqa: BLE001
@@ -1072,7 +1092,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             if i % 25 == 0:
                 log(f"   4910 checked {i}/{len(products)}")
         n4910 = sum(1 for p in products if p.get("o4910"))
-        log(f"   4910 더 싼 품번 {n4910}개")
+        log(f"   4910 더 싼 품번 {n4910}개 (GU {sum(1 for p in products if p.get('brand') == 'GU')}개는 4910 비교 제외)")
 
     # 정리: 정렬 (할인율 높은순 → 가격 낮은순 → 품번)
     products.sort(key=lambda p: (
@@ -1100,7 +1120,8 @@ def main(argv: Optional[List[str]] = None) -> int:
             if code in cur_codes:
                 continue
             sp_gone.append({
-                "code": code, "name": g.get("name") or "", "gender": g.get("gender") or "",
+                "code": code, "name": g.get("name") or "", "brand": g.get("brand") or "UNIQLO",
+                "gender": g.get("gender") or "",
                 "kind": g.get("kind") or "", "bucket": g.get("bucket") or "",
                 "price": g.get("price"), "old": g.get("old"), "discount": g.get("discount"),
                 "sizes": g.get("sizes") or [],
@@ -1147,6 +1168,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         "men": sum(1 for p in clean_products if p["gender"] == "MEN"),
         "unisex": sum(1 for p in clean_products if p["gender"] == "UNISEX"),
         "women": sum(1 for p in clean_products if p["gender"] == "WOMEN"),
+        "uniqlo": sum(1 for p in clean_products if (p.get("brand") or "UNIQLO") == "UNIQLO"),
+        "gu": sum(1 for p in clean_products if p.get("brand") == "GU"),
         "with4910": sum(1 for p in clean_products if p.get("o4910")),
         "discount_known": sum(1 for p in clean_products if p.get("discount") is not None),
     }
@@ -1178,7 +1201,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     keep = [p["code"] for p in clean_products] + [g["code"] for g in sp_gone]
     prune_thumbs(keep)
 
-    log(f"[uniqlo-pwa] done — {len(clean_products)}개 (남성 {counts['men']} · 공용 {counts['unisex']} · 여성 {counts['women']} · 4910 더쌈 {counts['with4910']})")
+    log(f"[uniqlo-pwa] done — {len(clean_products)}개 (유니클로 {counts['uniqlo']} · GU {counts['gu']} · 남성 {counts['men']} · 공용 {counts['unisex']} · 여성 {counts['women']} · 4910 더쌈 {counts['with4910']})")
     return 0
 
 

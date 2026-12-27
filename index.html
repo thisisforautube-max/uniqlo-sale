@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>유니클로 가격인하</title>
-<meta name="description" content="한국 유니클로 공홈 가격인하 상품(남성·공용, L/32·FREE 재고 + 여성 전체)을 매일 03시·15시에 자동 갱신해 보여주는 앱">
+<meta name="description" content="한국 유니클로·GU 공홈 가격인하 상품(남성·공용, L/32·FREE 재고 + 여성 전체)을 매일 03시·15시에 자동 갱신해 보여주는 앱">
 <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -185,6 +185,7 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0;white-space:now
 .thumb-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:28px;opacity:.45}
 .card-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .meta{font-size:11px;color:var(--quiet);font-weight:600}
+.brand-tag{display:inline-block;font-size:9.5px;font-weight:800;line-height:1.45;letter-spacing:.03em;padding:0 4px;margin-right:4px;border-radius:4px;background:var(--chip);color:var(--sub);vertical-align:1px}
 .pname{
   font-size:13.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
@@ -327,6 +328,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     <div class="sub-row">
       <span class="count-pill" id="countPill">0개 표시 중</span>
       <span class="spacer"></span>
+      <button class="toggle-btn" id="onlyGuBtn" type="button" aria-pressed="false">GU만</button>
       <button class="toggle-btn" id="only4910Btn" type="button" aria-pressed="false">4910 더 싼 것만</button>
     </div>
     <div class="sort-row">
@@ -347,7 +349,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
   <div id="status" class="status"><span class="big">👕</span>불러오는 중…</div>
   <div id="content"></div>
   <p class="footer">
-    한국 유니클로 공홈 가격인하 · 남성·공용 · 상의 L / 하의 82(32)·M·L / 잡화 재고 있음 기준 · 여성 전체 사이즈 · 크로켓 제외<br>
+    한국 유니클로·GU 공홈 가격인하 · 남성·공용 · 상의 L / 하의 82(32)·M·L / 잡화 재고 있음 기준 · 여성 전체 사이즈 · 크로켓 제외<br>
     카드의 사이즈는 현재 구매 가능한 사이즈만 표시 · 가격·재고는 수집 시점 기준이며 실제와 다를 수 있습니다 · 데이터 출처 uniqlo.com<br>
     매일 03:00 · 15:00 자동 갱신
   </p>
@@ -374,7 +376,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     try { sessionStorage.setItem(SORT_KEY, state.sort); } catch (e) {}
   }
 
-  var state = { data: null, gender: '', cat: '', only4910: false, sort: loadSort(), goneOpen: false, loading: false, lastLoad: 0 };
+  var state = { data: null, gender: '', cat: '', only4910: false, onlyGu: false, sort: loadSort(), goneOpen: false, loading: false, lastLoad: 0 };
 
   var el = {
     home: document.getElementById('homeBtn'),
@@ -385,6 +387,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     reset: document.getElementById('resetBtn'),
     count: document.getElementById('countPill'),
     only4910: document.getElementById('only4910Btn'),
+    onlyGu: document.getElementById('onlyGuBtn'),
     sort: document.getElementById('sortSelect'),
     status: document.getElementById('status'),
     content: document.getElementById('content'),
@@ -478,6 +481,9 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     if (p.bucket) return p.bucket;
     return p.kind || '기타';
   }
+  function brandOf(p) {
+    return (p && p.brand) ? p.brand : 'UNIQLO';
+  }
   function populateFilters() {
     var d = state.data;
     var all = d.products || [];
@@ -513,12 +519,15 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
 
     el.only4910.classList.toggle('on', !!state.only4910);
     el.only4910.setAttribute('aria-pressed', state.only4910 ? 'true' : 'false');
+    el.onlyGu.classList.toggle('on', !!state.onlyGu);
+    el.onlyGu.setAttribute('aria-pressed', state.onlyGu ? 'true' : 'false');
     el.sort.value = state.sort;
   }
 
   function match(p) {
     if (state.gender && p.gender !== state.gender) return false;
     if (state.cat && bucketOf(p) !== state.cat) return false;
+    if (state.onlyGu && brandOf(p) !== 'GU') return false;
     if (state.only4910 && !p.o4910) return false;
     return true;
   }
@@ -598,7 +607,8 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
 
   function cardHTML(p, special) {
     var compact = !!special;
-    var meta = [genderLabel(p.gender), bucketOf(p)].filter(Boolean).join(' · ');
+    var meta = (brandOf(p) === 'GU' ? '<span class="brand-tag">GU</span>' : '') +
+      esc([genderLabel(p.gender), bucketOf(p)].filter(Boolean).join(' · '));
     var priceRow = '<div class="price-row"><span class="sale">' + fmtWon(p.price) + '원</span>';
     if (p.old && p.old > p.price) {
       priceRow += '<s class="orig">' + fmtWon(p.old) + '원</s>' +
@@ -624,7 +634,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
       '<a class="card-main" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' +
         '<div class="thumb">' + thumbHTML(p) + '</div>' +
         '<div class="card-body">' +
-          '<div class="meta">' + esc(meta) + '</div>' +
+          '<div class="meta">' + meta + '</div>' +
           '<div class="pname">' + esc(p.name) + '</div>' +
           '<div class="code-line">품번 <b>' + esc(p.code) + '</b>' + cutDateHTML(p) + '</div>' +
           priceRow +
@@ -671,7 +681,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     return '<a class="gone-row" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
       '<div class="gone-thumb">' + imgHTML + '</div>' +
       '<div class="gone-info">' +
-        '<div class="gone-main">' + esc(g.name) + ' <span style="color:var(--quiet);font-weight:500">· 품번 ' + esc(g.code) + '</span></div>' +
+        '<div class="gone-main">' + (brandOf(g) === 'GU' ? '<span class="brand-tag">GU</span>' : '') + esc(g.name) + ' <span style="color:var(--quiet);font-weight:500">· 품번 ' + esc(g.code) + '</span></div>' +
         '<div class="gone-meta">' + metaTxt + '</div>' +
         priceBlock +
         sizesBlock +
@@ -718,6 +728,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     var spGone = (sp.gone || []).filter(function (g) {
       if (state.gender && g.gender !== state.gender) return false;
       if (state.cat && g.bucket !== state.cat) return false;
+      if (state.onlyGu && brandOf(g) !== 'GU') return false;
       if (state.only4910) return false;
       return true;
     });
@@ -773,7 +784,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
         '</section>');
     } else if (!html.length || all.length) {
       html.push('<div class="empty"><span class="big">🔍</span>' +
-        (all.length ? '조건에 맞는 유니클로 가격인하 상품이 없습니다.' : '수집된 유니클로 가격인하 상품이 없습니다.') +
+        (all.length ? '조건에 맞는 유니클로·GU 가격인하 상품이 없습니다.' : '수집된 유니클로·GU 가격인하 상품이 없습니다.') +
         '<br><button id="emptyResetBtn" type="button">필터 초기화</button></div>');
     }
 
@@ -788,9 +799,10 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     // count pill
     var total = all.length;
     el.count.innerHTML = visible.length + '개 표시 중' +
-      ((state.gender || state.cat || state.only4910) ? '<span class="count-total"> / 전체 ' + total + '개</span>' : '');
+      ((state.gender || state.cat || state.only4910 || state.onlyGu) ? '<span class="count-total"> / 전체 ' + total + '개</span>' : '');
 
     el.only4910.classList.toggle('on', !!state.only4910);
+    el.onlyGu.classList.toggle('on', !!state.onlyGu);
     el.sort.value = state.sort;
     updateHdrVar();
   }
@@ -834,6 +846,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     state.gender = '';
     state.cat = '';
     state.only4910 = false;
+    state.onlyGu = false;
     state.sort = 'cut_new';
     saveSort();
     el.gender.value = '';
@@ -852,6 +865,11 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
 
   function toggle4910() {
     state.only4910 = !state.only4910;
+    if (state.data) render();
+  }
+
+  function toggleGu() {
+    state.onlyGu = !state.onlyGu;
     if (state.data) render();
   }
 
@@ -874,6 +892,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
   el.reset.addEventListener('click', resetAll);
   el.home.addEventListener('click', resetAll);
   el.only4910.addEventListener('click', toggle4910);
+  el.onlyGu.addEventListener('click', toggleGu);
   el.sort.addEventListener('change', onSortChange);
   el.refresh.addEventListener('click', function () { loadData(true); });
 
