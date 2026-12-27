@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-27 11:27 KST",
- "generated_at_iso": "2026-12-27T11:27:38+09:00",
+ "generated_at": "2026-12-27 15:44 KST",
+ "generated_at_iso": "2026-12-27T15:44:51+09:00",
  "prev_label": "12/26 15:44 최종",
- "count": 325,
+ "count": 321,
  "counts": {
-  "total": 325,
-  "men": 86,
-  "unisex": 65,
+  "total": 321,
+  "men": 84,
+  "unisex": 63,
   "women": 174,
-  "uniqlo": 242,
-  "gu": 83,
+  "uniqlo": 239,
+  "gu": 82,
   "with4910": 52,
-  "discount_known": 325
+  "discount_known": 321
  },
  "products": [
   {
@@ -201,7 +201,7 @@
    "kind": "상의",
    "bucket": "이너웨어",
    "category": "히트텍",
-   "size": "L",
+   "size": "M",
    "sizes": [
     "XS",
     "S",
@@ -215,7 +215,7 @@
    "price": 9900,
    "discount": 41.4,
    "saving": 7000,
-   "url": "https://www.uniqlo.com/kr/ko/products/E469740-000/00?colorDisplayCode=12&sizeDisplayCode=005",
+   "url": "https://www.uniqlo.com/kr/ko/products/E469740-000/00?colorDisplayCode=12&sizeDisplayCode=004",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469740/item/krgoods_12_469740_3x4.jpg",
    "thumb": "thumbs/469740.jpg",
    "flags": [
@@ -2091,16 +2091,15 @@
    "kind": "상의",
    "bucket": "셔츠·티",
    "category": "티셔츠 (긴팔 & 반팔)",
-   "size": "S",
+   "size": "XS",
    "sizes": [
-    "XS",
-    "S"
+    "XS"
    ],
    "old": 29900,
    "price": 19900,
    "discount": 33.4,
    "saving": 10000,
-   "url": "https://www.uniqlo.com/kr/ko/products/E487595-000/00?colorDisplayCode=66&sizeDisplayCode=003",
+   "url": "https://www.uniqlo.com/kr/ko/products/E487595-000/00?colorDisplayCode=39&sizeDisplayCode=002",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487595/item/krgoods_39_487595_3x4.jpg",
    "thumb": "thumbs/487595.jpg",
    "flags": [
@@ -2931,34 +2930,6 @@
    "o4910": null
   },
   {
-   "code": "491923",
-   "pid": "E491923-000",
-   "name": "GU하프집파카",
-   "brand": "GU",
-   "gender": "MEN",
-   "kind": "상의",
-   "bucket": "아우터",
-   "category": "아우터",
-   "size": "L",
-   "sizes": [
-    "S",
-    "M",
-    "L"
-   ],
-   "old": 29900,
-   "price": 19900,
-   "discount": 33.4,
-   "saving": 10000,
-   "url": "https://www.uniqlo.com/kr/ko/products/E491923-000/00?colorDisplayCode=25&sizeDisplayCode=005",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491923/item/krgoods_25_491923_3x4.jpg",
-   "thumb": "thumbs/491923.jpg",
-   "flags": [
-    "2026/11/24부터 가격인하"
-   ],
-   "cut_date": "2026-11-24",
-   "o4910": null
-  },
-  {
    "code": "491931",
    "pid": "E491931-000",
    "name": "GU체크플레어셔츠원피스",
@@ -3514,33 +3485,6 @@
     "2026/12/18부터 2026/12/31까지 기간한정가격"
    ],
    "cut_date": "2026-12-18",
-   "o4910": null
-  },
-  {
-   "code": "450260",
-   "pid": "E450260-000",
-   "name": "브로드클로스셔츠(버튼다운칼라)",
-   "brand": "UNIQLO",
-   "gender": "UNISEX",
-   "kind": "상의",
-   "bucket": "셔츠·티",
-   "category": "캐주얼셔츠",
-   "size": "L",
-   "sizes": [
-    "L",
-    "4XL"
-   ],
-   "old": 39900,
-   "price": 29900,
-   "discount": 25.1,
-   "saving": 10000,
-   "url": "https://www.uniqlo.com/kr/ko/products/E450260-000/00?colorDisplayCode=69&sizeDisplayCode=005",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/450260/item/krgoods_00_450260_3x4.jpg",
-   "thumb": "thumbs/450260.jpg",
-   "flags": [
-    "2026/12/22부터 가격인하"
-   ],
-   "cut_date": "2026-12-22",
    "o4910": null
   },
   {
@@ -4119,36 +4063,6 @@
    "o4910": null
   },
   {
-   "code": "486121",
-   "pid": "E486121-000",
-   "name": "스웨트팬츠(다리길이68~74cm·긴기장)",
-   "brand": "UNIQLO",
-   "gender": "UNISEX",
-   "kind": "하의",
-   "bucket": "하의",
-   "category": "스웨트 팬츠 & 조거 팬츠",
-   "size": "L",
-   "sizes": [
-    "XS",
-    "S",
-    "L",
-    "XL"
-   ],
-   "old": 39900,
-   "price": 29900,
-   "discount": 25.1,
-   "saving": 10000,
-   "url": "https://www.uniqlo.com/kr/ko/products/E486121-000/01?colorDisplayCode=08&sizeDisplayCode=005",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486121/item/krgoods_08_486121_3x4.jpg",
-   "thumb": "thumbs/486121.jpg",
-   "flags": [
-    "2026/12/15부터 가격인하",
-    "옵션할인"
-   ],
-   "cut_date": "2026-12-15",
-   "o4910": null
-  },
-  {
    "code": "486471",
    "pid": "E486471-000",
    "name": "코듀로이이지앵클팬츠",
@@ -4373,35 +4287,6 @@
    "o4910": null
   },
   {
-   "code": "486600",
-   "pid": "E486600-000",
-   "name": "플란넬셔츠",
-   "brand": "UNIQLO",
-   "gender": "MEN",
-   "kind": "상의",
-   "bucket": "셔츠·티",
-   "category": "캐주얼셔츠",
-   "size": "L",
-   "sizes": [
-    "S",
-    "M",
-    "L",
-    "XXL"
-   ],
-   "old": 39900,
-   "price": 29900,
-   "discount": 25.1,
-   "saving": 10000,
-   "url": "https://www.uniqlo.com/kr/ko/products/E486600-000/00?colorDisplayCode=18&sizeDisplayCode=005",
-   "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486600/item/krgoods_18_486600_3x4.jpg",
-   "thumb": "thumbs/486600.jpg",
-   "flags": [
-    "2026/12/22부터 가격인하"
-   ],
-   "cut_date": "2026-12-22",
-   "o4910": null
-  },
-  {
    "code": "486755",
    "pid": "E486755-000",
    "name": "캐시미어니트비니",
@@ -4595,16 +4480,15 @@
    "kind": "상의",
    "bucket": "아우터",
    "category": "파카 & 블루종",
-   "size": "XS",
+   "size": "3XL",
    "sizes": [
-    "XS",
     "3XL"
    ],
    "old": 39900,
    "price": 29900,
    "discount": 25.1,
    "saving": 10000,
-   "url": "https://www.uniqlo.com/kr/ko/products/E487396-000/00?colorDisplayCode=31&sizeDisplayCode=002",
+   "url": "https://www.uniqlo.com/kr/ko/products/E487396-000/00?colorDisplayCode=31&sizeDisplayCode=008",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487396/item/krgoods_31_487396_3x4.jpg",
    "thumb": "thumbs/487396.jpg",
    "flags": [
@@ -7659,10 +7543,9 @@
    "kind": "상의",
    "bucket": "니트",
    "category": "니트",
-   "size": "XL",
+   "size": "XS",
    "sizes": [
     "XS",
-    "XL",
     "XXL",
     "3XL"
    ],
@@ -7670,7 +7553,7 @@
    "price": 39900,
    "discount": 20.0,
    "saving": 10000,
-   "url": "https://www.uniqlo.com/kr/ko/products/E488243-000/00?colorDisplayCode=08&sizeDisplayCode=006",
+   "url": "https://www.uniqlo.com/kr/ko/products/E488243-000/00?colorDisplayCode=08&sizeDisplayCode=002",
    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488243/item/krgoods_08_488243_3x4.jpg",
    "thumb": "thumbs/488243.jpg",
    "flags": [
@@ -8697,7 +8580,6 @@
     "M",
     "L",
     "XL",
-    "3XL",
     "4XL"
    ],
    "old": 59900,
@@ -9571,7 +9453,7 @@
     "raw": 66900,
     "url": "https://www.4910.kr/goods/75473812",
     "market": "모에모에",
-    "lead": 1
+    "lead": 3
    }
   },
   {
@@ -10342,26 +10224,6 @@
     "thumb": "thumbs/491898.jpg",
     "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491898/item/krgoods_09_491898_3x4.jpg",
     "url": "https://www.uniqlo.com/kr/ko/products/E491898-000/00?colorDisplayCode=09&sizeDisplayCode=005",
-    "o4910": null
-   },
-   {
-    "code": "491923",
-    "name": "GU하프집파카",
-    "brand": "GU",
-    "gender": "MEN",
-    "kind": "상의",
-    "bucket": "아우터",
-    "price": 19900,
-    "old": 29900,
-    "discount": 33.4,
-    "sizes": [
-     "S",
-     "M",
-     "L"
-    ],
-    "thumb": "thumbs/491923.jpg",
-    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491923/item/krgoods_25_491923_3x4.jpg",
-    "url": "https://www.uniqlo.com/kr/ko/products/E491923-000/00?colorDisplayCode=25&sizeDisplayCode=005",
     "o4910": null
    },
    {
@@ -11796,6 +11658,31 @@
     ]
    },
    {
+    "code": "450260",
+    "name": "브로드클로스셔츠(버튼다운칼라)",
+    "brand": "UNIQLO",
+    "gender": "UNISEX",
+    "kind": "상의",
+    "bucket": "셔츠·티",
+    "price": 29900,
+    "old": null,
+    "discount": null,
+    "sizes": [
+     "L",
+     "4XL"
+    ],
+    "thumb": "thumbs/450260.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/450260/item/krgoods_00_450260_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E450260-000/00?colorDisplayCode=69&sizeDisplayCode=005",
+    "reason": "size_out",
+    "prev_price": 29900,
+    "current_price": 29900,
+    "in_stock": true,
+    "current_sizes": [
+     "4XL"
+    ]
+   },
+   {
     "code": "488790",
     "name": "브로드클로스셔츠(버튼다운칼라)스트라이프E",
     "brand": "UNIQLO",
@@ -11886,6 +11773,35 @@
     "in_stock": true,
     "current_sizes": [
      "S"
+    ]
+   },
+   {
+    "code": "486121",
+    "name": "스웨트팬츠(다리길이68~74cm·긴기장)",
+    "brand": "UNIQLO",
+    "gender": "UNISEX",
+    "kind": "하의",
+    "bucket": "하의",
+    "price": 29900,
+    "old": 39900,
+    "discount": 25.1,
+    "sizes": [
+     "XS",
+     "S",
+     "L",
+     "XL"
+    ],
+    "thumb": "thumbs/486121.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486121/item/krgoods_08_486121_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E486121-000/01?colorDisplayCode=08&sizeDisplayCode=005",
+    "reason": "size_out",
+    "prev_price": 29900,
+    "current_price": 29900,
+    "in_stock": true,
+    "current_sizes": [
+     "XS",
+     "S",
+     "XL"
     ]
    },
    {
@@ -12128,6 +12044,36 @@
     "current_price": 59900,
     "in_stock": false,
     "current_sizes": []
+   },
+   {
+    "code": "486600",
+    "name": "플란넬셔츠",
+    "brand": "UNIQLO",
+    "gender": "MEN",
+    "kind": "상의",
+    "bucket": "셔츠·티",
+    "price": 29900,
+    "old": 49900,
+    "discount": 40.1,
+    "sizes": [
+     "S",
+     "M",
+     "L",
+     "XL",
+     "XXL"
+    ],
+    "thumb": "thumbs/486600.jpg",
+    "img": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486600/item/krgoods_18_486600_3x4.jpg",
+    "url": "https://www.uniqlo.com/kr/ko/products/E486600-000/00?colorDisplayCode=18&sizeDisplayCode=005",
+    "reason": "size_out",
+    "prev_price": 29900,
+    "current_price": 29900,
+    "in_stock": true,
+    "current_sizes": [
+     "S",
+     "M",
+     "XXL"
+    ]
    },
    {
     "code": "470182",
