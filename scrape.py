@@ -13,6 +13,7 @@
   https://www.uniqlo.com/kr/ko/products/E{품번}-000/{가격그룹}?colorDisplayCode={컬러}&sizeDisplayCode={사이즈}
   (남성·공용은 L/32·M·L/FREE 우선, 여성은 대표 컬러의 재고 있는 대표 사이즈 우선)
 - 4910(브랜드 2421)에서 같은 품번이 공홈 인하가보다 더 싼 경우만(17% 쿠폰가 기준) 작은 초록 링크용 o4910 표시 — 4910 비교는 유니클로 전용이므로 GU 상품은 건너뜀(o4910=null)
+  6자리 품번으로 더 싼 게 없으면 상품명으로 보수적 보조 매칭(정규화 제목 완전 일치 + 키즈/성별/다른 품번 상품명 확인). 예: KR 492179 ↔ JP 486177
 - 인하 전 가격: 공홈 l2s의 이전 가격(`includePreviousPrice=true` → base, 현재가는 promo)이 현재가보다 비싸면 그 값을 우선 사용하고, 없으면 price_ref.json·전일 스냅샷으로 보완
 - 전일 최종 스냅샷(prev_day_snapshot.json) 대비 신규 가격인하 / 추가 인하 / 품절(내려감) 계산
 - 품절(내려감) 항목은 현재 판매가·재고를 유니클로 API로 가볍게 확인(상세 1 + l2s 1회):
@@ -36,6 +37,7 @@ import re
 import sys
 import threading
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
@@ -127,6 +129,80 @@ BOTTOM_WORDS = ("팬츠", "진(청바지)", "쇼츠", "레깅스", "타이즈", 
 # 4910: 쿠폰가가 적용된 '프리미엄 브랜드' 상품만 비교 (17% 쿠폰)
 K4910_MIN_RATIO = 0.83   # 쿠폰가 ≈ 판매가 × 0.83 (반올림)
 K4910_MAX_DETAIL = 4     # 품번당 상세 조회 최대 건수
+
+# 4910: 품번이 달라도 같은 상품인 경우(예: KR 492179 ↔ JP 486177, 공홈 한 상품에 품번 여러 개)를 위한 이름 보조 매칭
+K4910_NAME_LIMIT = 100       # 이름 검색 후보 최대 수 (판매가 낮은 순)
+K4910_NAME_MIN_CORE = 4      # 정규화한 상품명이 이보다 짧으면 이름 매칭 생략 (예: '부츠')
+
+# 4910 이름 매칭 정규화: 판매자 제목의 띄어쓰기·마케팅 문구·표기 차이를 흡수한다.
+_K4910_SQUARE_BRACKETS = re.compile(r"\[[^\]]*\]")
+_K4910_NON_TOKEN = re.compile(r"[^0-9a-z가-힣]+")
+_K4910_CODE = re.compile(r"(?<!\d)\d{6}(?!\d)")
+_K4910_NCOLOR = re.compile(r"\d+\s*컬러")
+_K4910_VARIANTS = (
+    ("자켓", "재킷"),
+    ("카디건", "가디건"),
+    ("플리스", "후리스"),
+    ("파크", "파카"),
+)
+_K4910_GENERIC_TOKENS = {
+    "유니클로", "유니크로", "uniqlo",
+    "가격인하", "한정특가", "한정세일", "특가", "세일",
+    "남녀공용", "남녀", "남성", "여성", "공용", "우먼", "맨즈", "남자", "여자", "unisex",
+    "패딩", "경량", "점퍼", "아우터",
+    "재팬", "일본", "정품",
+    "무료배송", "당일발송", "당일배송", "국내배송", "해외배송", "새상품", "미착용",
+    "컬러", "색상",
+    "겨울", "가을", "봄", "여름", "간절기",
+}
+_K4910_KIDS_RE = re.compile(r"키즈|아동|유아|베이비|걸즈|주니어|남아|여아|초등|kids|baby|girls|boys")
+_K4910_WOMEN_RE = re.compile(r"여성|여자|우먼|\bwomen\b|\bwoman\b")
+_K4910_MEN_RE = re.compile(r"남성|남자|맨즈|\bmen\b|\bman\b")
+
+
+def k4910_norm(s: str) -> str:
+    """4910 제목·유니클로 상품명을 비교용 문자열로 정규화.
+    - 대괄호 [...] 내용은 판매자 마케팅 문구라 제거, 소괄호 () 내용은 품목 구분자(패턴·기장 등)라 토큰으로 유지
+    - 6자리 품번, '5컬러', 일반 판매 문구/성별/계절 단어는 제거
+    - 자켓↔재킷 등 흔한 표기 차이를 통일
+    """
+    s = unicodedata.normalize("NFKC", s).lower()
+    s = _K4910_SQUARE_BRACKETS.sub(" ", s)
+    s = _K4910_NON_TOKEN.sub(" ", s)
+    s = _K4910_CODE.sub(" ", s)
+    s = _K4910_NCOLOR.sub(" ", s)
+    toks = [t for t in s.split() if t not in _K4910_GENERIC_TOKENS]
+    out = "".join(toks)
+    for a, b in _K4910_VARIANTS:
+        out = out.replace(a, b)
+    return out
+
+
+def k4910_name_query(name: str) -> str:
+    """4910 이름 검색에 넣을 검색어 (괄호 내용·끝의 단일 변형 문자 A/B/C/D 제외)."""
+    s = unicodedata.normalize("NFKC", name).lower()
+    s = _K4910_SQUARE_BRACKETS.sub(" ", s)
+    s = re.sub(r"[()\[\]{}]", " ", s)
+    s = _K4910_CODE.sub(" ", s)
+    s = _K4910_NCOLOR.sub(" ", s)
+    toks = [t for t in s.split() if t not in _K4910_GENERIC_TOKENS]
+    while len(toks) > 1 and re.fullmatch(r"[a-d]", toks[-1]):
+        toks.pop()
+    return " ".join(toks)
+
+
+def _k4910_title_gender_conflict(product_gender: str, text: str) -> bool:
+    """후보 제목이 상품 성별과 명백히 반대 성별을 말하면 True. (남녀공용/양쪽 표기는 충돌 아님)"""
+    t = text.lower()
+    has_w = bool(_K4910_WOMEN_RE.search(t))
+    has_m = bool(_K4910_MEN_RE.search(t))
+    if has_w and has_m:
+        return False
+    if product_gender == "MEN" and has_w:
+        return True
+    if product_gender == "WOMEN" and has_m:
+        return True
+    return False
 
 _tls = threading.local()
 _print_lock = threading.Lock()
@@ -686,10 +762,11 @@ def process_product(cand: Dict[str, Any], limiter: RateLimiter, price_ref: Dict[
 # 4910: 같은 품번이 공홈 인하가보다 싼 경우만
 # ---------------------------------------------------------------------------
 class K4910:
-    def __init__(self) -> None:
+    def __init__(self, uq_limiter: Optional[RateLimiter] = None) -> None:
         self.sess: Optional[requests.Session] = None
         self.token: Optional[str] = None
         self.limiter = RateLimiter(0.45)
+        self.uq_limiter = uq_limiter or RateLimiter(0.35)
 
     def ensure_token(self, force: bool = False) -> bool:
         if self.token and not force:
@@ -762,6 +839,115 @@ class K4910:
             time.sleep(1.0)
         return []
 
+    def search_name(self, query: str) -> List[Dict[str, Any]]:
+        """상품명 검색 (판매가 낮은 순, 최대 K4910_NAME_LIMIT개). 품번 검색과 다른 캐시 키를 쓴다."""
+        ck = f"k4910_nsearch_{query}"
+        cached = _cache_get(ck)
+        if cached is not None:
+            return cached.get("items") or []
+        if not self.ensure_token():
+            return []
+        params = {
+            "brand": K4910_BRAND, "member_gender": "ALL", "sorting_type": "LOW_PRICE",
+            "limit": K4910_NAME_LIMIT, "query": query,
+        }
+        for attempt in range(2):
+            self.limiter.wait()
+            try:
+                r = self.sess.get(K4910_SEARCH_API, params=params, headers=self.api_headers(), timeout=25)
+                if r.status_code == 200:
+                    d = r.json()
+                    out = []
+                    for gl in d.get("goods_list") or []:
+                        it = gl.get("item") or {}
+                        nm = it.get("name") or ""
+                        an = ((gl.get("logging") or {}).get("analytics") or {})
+                        if "빈티지" in nm or "구제" in nm:
+                            continue
+                        price = an.get("SALES_PRICE")
+                        if not price:
+                            continue
+                        out.append({
+                            "sno": it.get("sno"),
+                            "name": nm,
+                            "price": int(price),
+                            "market": an.get("MARKET_NAME") or "",
+                            "closed": (gl.get("render") or {}).get("data", {}).get("closed_reason"),
+                        })
+                    _cache_put(ck, {"items": out})
+                    return out
+                if r.status_code in (401, 403):
+                    self.ensure_token(force=True)
+            except Exception:  # noqa: BLE001
+                pass
+            time.sleep(1.0)
+        return []
+
+    def lookup_kr_code(self, code: str) -> Optional[Dict[str, str]]:
+        """후보 제목에 적힌 6자리 품번을 유니클로 KR에서 찾아 상품명·성별을 확인한다.
+        같은 상품의 다른 품번이면 같은 이름이 나오고, 다른 상품이면 다른 이름이 나온다.
+        KR에 없는 품번(일본 전용 등)이면 None."""
+        ck = f"uq_code_lookup_{code}"
+        cached = _cache_get(ck)
+        if cached is not None:
+            return cached.get("item")
+        item: Optional[Dict[str, str]] = None
+        try:
+            url = f"{UQ_BASE}/products?q={code}&limit=10&withPrices=true"
+            d = fetch_json(url, self.uq_limiter)
+            if d and d.get("status") == "ok":
+                for it in (d.get("result") or {}).get("items") or []:
+                    nm = it.get("name") or ""
+                    if nm:
+                        item = {"name": nm, "gender": it.get("genderName") or "",
+                                "product_id": it.get("productId") or ""}
+                        break
+            if item is None:
+                for pg in ("00", "01"):
+                    det = fetch_group_detail(f"E{code}-000", pg, self.uq_limiter)
+                    if det and det.get("name"):
+                        item = {"name": det.get("name"), "gender": det.get("genderName") or "",
+                                "product_id": det.get("productId") or ""}
+                        break
+        except Exception as e:  # noqa: BLE001
+            log(f"  [4910 code lookup err] {code} {e}", file=sys.stderr)
+        _cache_put(ck, {"item": item})
+        return item
+
+    def _name_ok(self, p_name: str, p_gender: str, p_code: str, cand: Dict[str, Any]) -> bool:
+        """이름 보조 매칭 후보 검증 — 보수적으로 같은 상품임이 확실할 때만 True."""
+        core = k4910_norm(p_name)
+        if len(core) < K4910_NAME_MIN_CORE:
+            return False
+        cname = cand.get("name") or ""
+        # 1) 정규화 제목이 상품명과 정확히 같아야 함 (추가 수식어·다른 패턴/기장/콜라보가 붙으면 제외)
+        if k4910_norm(cname) != core:
+            return False
+        # 2) 키즈/베이비 상품 제외
+        if _K4910_KIDS_RE.search(cname.lower()) and not _K4910_KIDS_RE.search(p_name.lower()):
+            return False
+        # 3) 남성/여성 충돌 제외 (UNISEX는 어느 쪽 표기도 허용)
+        if _k4910_title_gender_conflict(p_gender, cname):
+            return False
+        # 4) 제목에 적힌 6자리 품번이 유니클로 KR에서 다른 상품명·다른 성별로 확인되면 제외
+        bare = _K4910_SQUARE_BRACKETS.sub(" ", cname)
+        for c in set(_K4910_CODE.findall(bare)):
+            if c == p_code:
+                continue
+            info = self.lookup_kr_code(c)
+            if not info:
+                continue
+            if k4910_norm(info.get("name") or "") != core:
+                return False
+            og = (info.get("gender") or "").upper()
+            if og == "KIDS":
+                return False
+            if p_gender == "MEN" and og == "WOMEN":
+                return False
+            if p_gender == "WOMEN" and og == "MEN":
+                return False
+        return True
+
     def detail(self, sno: int) -> Optional[Dict[str, Any]]:
         ck = f"k4910_goods_{sno}"
         cached = _cache_get(ck)
@@ -795,9 +981,7 @@ class K4910:
         except Exception:  # noqa: BLE001
             return None
 
-    def cheapest(self, code: str, official_price: int) -> Optional[Dict[str, Any]]:
-        """공홈 인하가보다 싼 4910 최저 쿠폰가 상품. 없으면 None."""
-        cands = self.search(code)
+    def _cheapest_from(self, cands: List[Dict[str, Any]], official_price: int) -> Optional[Dict[str, Any]]:
         if not cands:
             return None
         # 쿠폰(17%)를 적용해도 공홈가 이상이면 볼 필요 없음
@@ -829,6 +1013,24 @@ class K4910:
             if best is None or rec["price"] < best["price"]:
                 best = rec
         return best
+
+    def cheapest(self, code: str, official_price: int, name: str = "", gender: str = "") -> Optional[Dict[str, Any]]:
+        """공홈 인하가보다 싼 4910 최저 쿠폰가 상품. 없으면 None.
+        1) 같은 품번(6자리)으로 먼저 찾고, 2) 더 싼 게 없으면 상품명으로 보수적 보조 매칭."""
+        best = self._cheapest_from(self.search(code), official_price)
+        if best is not None:
+            return best
+        if not name:
+            return None
+        core = k4910_norm(name)
+        if len(core) < K4910_NAME_MIN_CORE:
+            return None
+        query = k4910_name_query(name)
+        if not query:
+            return None
+        name_cands = [c for c in self.search_name(query)
+                      if self._name_ok(name, gender or "", code, c)]
+        return self._cheapest_from(name_cands, official_price)
 
 
 # ---------------------------------------------------------------------------
@@ -1077,15 +1279,15 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     # 3) 4910 비교
     if not args.no_4910:
-        log("3) 4910 같은 품번 최저 쿠폰가 비교")
-        k = K4910()
+        log("3) 4910 같은 품번(또는 같은 상품명) 최저 쿠폰가 비교")
+        k = K4910(limiter)
         for i, p in enumerate(products, 1):
             # 4910 브랜드 2421 비교는 유니클로 전용 — GU 상품은 같은 품번이 잘못 매칭되지 않게 건너뜀
             if p.get("brand") == "GU":
                 p["o4910"] = None
                 continue
             try:
-                p["o4910"] = k.cheapest(p["code"], p["price"])
+                p["o4910"] = k.cheapest(p["code"], p["price"], p["name"], p.get("gender") or "")
             except Exception as e:  # noqa: BLE001
                 log(f"  [4910 err] {p['code']} {e}", file=sys.stderr)
                 p["o4910"] = None
