@@ -601,7 +601,7 @@ a.c4910 small{font-weight:600;font-size:10px;opacity:.8}
     var list = (p.sizes && p.sizes.length) ? p.sizes : (p.size ? [p.size] : []);
     var chips = list.length
       ? list.map(function (s) { return '<span class="size-chip">' + esc(s) + '</span>'; }).join('')
-      : '<span class="size-chip size-none">사이즈 정보 없음</span>';
+      : '<span class="size-chip size-none">품절</span>';
     return '<div class="sizes"><span class="sizes-label">사이즈</span>' + chips + '</div>';
   }
 

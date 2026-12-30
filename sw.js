@@ -1,9 +1,9 @@
-/* 유니클로 가격인하 PWA Service Worker (v11: GU 상품 함께 노출 · GU 태그·GU만 필터 · 이전 가격은 공홈 l2s includePreviousPrice 우선)
+/* 유니클로 가격인하 PWA Service Worker (v12: 품절·기준 사이즈 품절이어도 4910이 더 싸면 목록에 표시 · 빈 사이즈는 '품절' 칩)
  * - data.json : network-first (최신 데이터 우선, 오프라인일 때 캐시)
  * - 페이지/정적 파일 : network-first for navigation, cache-first for others
  * - 외부 이미지(image.uniqlo.com 등)는 그대로 통과
  */
-var CACHE_NAME = 'uniqlo-pwa-v11';
+var CACHE_NAME = 'uniqlo-pwa-v12';
 var APP_SHELL = [
   './',
   './index.html',

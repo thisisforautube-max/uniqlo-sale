@@ -8,6 +8,7 @@
 - 남성·공용: 사이즈 **상의 L / 하의 82(32)·S·M·L 표기 하의는 M·L / 잡화 아무 사이즈** 실재고 보유 품번만
 - 여성(WOMEN): 사이즈 무관, 재고 있는 사이즈가 1개 이상인 모든 품번
 - 각 품번이 구매 가능한 전체 사이즈 목록(재고 있는 사이즈 이름, 중복 제거, 사이즈 순)을 `sizes`에 저장
+- 품절이거나 기준 사이즈(L 등)가 품절이어도 4910(브랜드 2421, 17% 쿠폰가)에 공홈 인하가보다 더 싼 상품이 있으면 목록에 포함(사이즈는 실제 재고 있는 것만, 완전 품절이면 []) — GU 상품은 제외
 - 크로켓·재고 수량 표기는 넣지 않음
 - 상품 링크는 실제 재고 있는 컬러·사이즈 코드와 가격그룹을 붙인 주소:
   https://www.uniqlo.com/kr/ko/products/E{품번}-000/{가격그룹}?colorDisplayCode={컬러}&sizeDisplayCode={사이즈}
@@ -673,7 +674,121 @@ def process_product(cand: Dict[str, Any], limiter: RateLimiter, price_ref: Dict[
     offers = collect_offers()
 
     if not offers:
-        return None
+        # 재고가 없거나(완전 품절) 기준 사이즈(L 등)가 품절이어도, 4910에 공홈 인하가보다 더 싼
+        # 상품이 있으면 목록에 남길 수 있게 후보 레코드를 만들어 둔다. 4910 비교는 3) 단계에서
+        # 하며, 더 싸지 않으면 버린다. GU 상품은 4910 비교 대상이 아니라 바로 제외한다.
+        if brand == "GU" or not l2_groups:
+            return None
+        all_rows = [r for rows_ in l2_groups.values() for r in rows_]
+        price_vals: List[int] = []
+        for r in all_rows:
+            v = r.get("promo") or r.get("base")
+            if v:
+                price_vals.append(int(v))
+        if not price_vals:
+            dpr = detail0.get("prices") or {}
+            for key in ("promo", "base"):
+                v = (dpr.get(key) or {}).get("value")
+                if v:
+                    price_vals.append(int(v))
+                    break
+        if not price_vals:
+            for g_ in groups.values():
+                if g_.get("price"):
+                    price_vals.append(int(g_["price"]))
+        if not price_vals:
+            return None
+        price = min(price_vals)
+
+        # 실제 재고가 있는 사이즈(기준 사이즈 무관) — 완전 품절이면 []
+        size_list = collect_sizes()
+        buyable: List[Dict[str, Any]] = []
+        for pg_, rows_ in l2_groups.items():
+            for r in rows_:
+                sname = sizes.get(r["size"], "")
+                if not sname or not is_buyable(r):
+                    continue
+                pv = r.get("promo") or r.get("base")
+                if not pv:
+                    continue
+                buyable.append({"pg": pg_, "color": r["color"], "size_code": r["size"],
+                                "size_name": sname, "qty": r["qty"], "price": int(pv)})
+        if buyable:
+            # 링크용: 대표 컬러 → 최저가 → 대표 사이즈(M·L·S·XL…) → 재고 많은 순
+            buyable.sort(key=lambda o: (
+                0 if (cand.get("rep") and o["color"] == cand["rep"]) else 1,
+                o["price"], women_size_rank(o["size_name"]), -o["qty"], o["color"],
+            ))
+            b_ = buyable[0]
+            pg_ = b_["pg"]
+            size_name = b_["size_name"]
+            url = (
+                f"{UQ_PRODUCT_PAGE}/{cand['pid']}/{pg_}"
+                f"?colorDisplayCode={b_['color']}&sizeDisplayCode={b_['size_code']}"
+            )
+        else:
+            pg_ = main_pg
+            size_name = ""
+            url = f"{UQ_PRODUCT_PAGE}/{cand['pid']}/{pg_}"
+
+        # 인하 전 가격: l2s includePreviousPrice의 base가 현재가보다 비싸면 그 값을 우선 사용
+        api_base: Optional[int] = None
+        for r in all_rows:
+            b = r.get("base")
+            if b is not None and int(b) > price:
+                api_base = max(api_base or 0, int(b))
+        old: Optional[int] = None
+        if api_base is not None and api_base > price:
+            old = api_base
+        if old is None:
+            prev = prev_products.get(code)
+            if prev:
+                prev_price = prev.get("price")
+                if prev_price and price < int(prev_price):
+                    old = int(prev_price)
+                elif prev.get("old"):
+                    old = int(prev["old"])
+        if old is None:
+            ref = price_ref.get(code)
+            if ref and int(ref) > price:
+                old = int(ref)
+        if old is not None and old <= price:
+            old = None
+        saving = (old - price) if old else None
+        discount = round(saving / old * 100.0, 1) if old else None
+
+        flags: List[str] = []
+        for r in all_rows:
+            if r.get("flags"):
+                flags = r["flags"]
+                break
+        if not flags:
+            flags = cand["flags"]
+        cut_date = parse_cut_date(flags)
+
+        return {
+            "code": code,
+            "pid": pid,
+            "name": cand["name"],
+            "brand": brand,
+            "gender": cand["gender"],
+            "kind": kind,
+            "bucket": bucket,
+            "category": cat_label,
+            "size": size_name,
+            "sizes": size_list,
+            "old": old,
+            "price": price,
+            "discount": discount,
+            "saving": saving,
+            "url": url,
+            "img": cand.get("img") or "",
+            "thumb": f"thumbs/{code}.jpg",
+            "flags": flags,
+            "cut_date": cut_date,
+            "o4910": None,
+            "_pg": pg_, "_oos": True,
+        }
 
     # 3) 링크용 대표 사이즈 선택
     #    남성·공용: 사이즈 우선순위(상의 L / 하의 L→M 또는 32·82 / 잡화 아무거나) + 대표 컬러 우선
@@ -1258,6 +1373,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     # 2) 상품별 재고·가격그룹·분류
     log("2) 상품별 가격그룹·재고 확인")
     products: List[Dict[str, Any]] = []
+    oos_candidates: List[Dict[str, Any]] = []   # 품절·기준 사이즈 품절 — 4910이 더 싸면 유지
     plist = sorted(cands.values(), key=lambda c: c["code"])
 
     def work(c: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -1271,11 +1387,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     with ThreadPoolExecutor(max_workers=2) as ex:
         for i, rec in enumerate(ex.map(work, plist), 1):
             if rec:
-                products.append(rec)
+                if rec.get("_oos"):
+                    oos_candidates.append(rec)
+                else:
+                    products.append(rec)
             if i % 20 == 0:
-                log(f"   checked {i}/{len(plist)} (kept {len(products)})")
+                log(f"   checked {i}/{len(plist)} (kept {len(products)} · 품절후보 {len(oos_candidates)})")
 
-    log(f"   재고·사이즈 조건 통과 {len(products)}개")
+    log(f"   재고·사이즈 조건 통과 {len(products)}개 · 품절/기준사이즈 품절 후보 {len(oos_candidates)}개")
 
     # 3) 4910 비교
     if not args.no_4910:
@@ -1295,6 +1414,33 @@ def main(argv: Optional[List[str]] = None) -> int:
                 log(f"   4910 checked {i}/{len(products)}")
         n4910 = sum(1 for p in products if p.get("o4910"))
         log(f"   4910 더 싼 품번 {n4910}개 (GU {sum(1 for p in products if p.get('brand') == 'GU')}개는 4910 비교 제외)")
+
+        # 품절이거나 기준 사이즈(L 등)가 품절이어도 4910에 더 싼 상품이 있으면 목록에 포함
+        # (UNIQLO만 · GU는 4910 비교 대상이 아니라 후보에도 없음)
+        kept_oos: List[Dict[str, Any]] = []
+        if oos_candidates:
+            n_try = 0
+            log(f"   품절·기준사이즈 품절 후보 {len(oos_candidates)}개 4910 비교")
+            for i, p in enumerate(oos_candidates, 1):
+                if p.get("brand") == "GU":
+                    continue
+                n_try += 1
+                try:
+                    o = k.cheapest(p["code"], p["price"], p["name"], p.get("gender") or "")
+                except Exception as e:  # noqa: BLE001
+                    log(f"  [4910 err] {p['code']} {e}", file=sys.stderr)
+                    o = None
+                if o and o["price"] < p["price"]:
+                    p["o4910"] = o
+                    kept_oos.append(p)
+                if i % 25 == 0:
+                    log(f"   품절 후보 4910 checked {i}/{len(oos_candidates)} (kept {len(kept_oos)})")
+            products.extend(kept_oos)
+            log(f"   4910이 더 싸서 유지한 품절/사이즈품절 {len(kept_oos)}개 (비교 {n_try}개)")
+            for p in kept_oos:
+                log(f"    + {p['code']} {p['name']} KR {p['price']:,}원 → 4910 {p['o4910']['price']:,}원 · 사이즈 {','.join(p['sizes']) or '품절'}")
+        n4910 = sum(1 for p in products if p.get("o4910"))
+        log(f"   4910 더 싼 품번 합계 {n4910}개 (품절 유지 {len(kept_oos)}개 포함)")
 
     # 정리: 정렬 (할인율 높은순 → 가격 낮은순 → 품번)
     products.sort(key=lambda p: (
